@@ -1,0 +1,19 @@
+configuration:
+  push_to_ha:
+    name: Sensoren direkt an Home Assistant senden (ohne configuration.yaml)
+    description: Legt binary_sensor.stroooomer_wp_freigabe, sensor.stroooomer_wp_status und sensor.stroooomer_boersenpreis automatisch in Home Assistant an.
+  mode:
+    name: Schaltmodus
+    description: "daily_hours = guenstigste X Stunden pro Tag; below_limit = immer an, wenn das Block-Mittel unter dem Preislimit liegt."
+  hours_per_day:
+    name: Laufzeit pro Tag in Stunden (nur bei daily_hours)
+    description: Vielfaches von 0.25 zwischen 0.25 und 24 (z. B. 6 fuer 6 Stunden pro Tag).
+  min_block_minutes:
+    name: Mindest-Zeitfenster in Minuten (Block am Stueck)
+    description: "120 = 2 Stunden am Stueck (empfohlen fuer Waermepumpen); 0 = flexible 15-Minuten-Slots."
+  limit_ct_kwh:
+    name: Preislimit in ct/kWh (Boersenpreis netto)
+    description: Optional bei daily_hours (leer lassen fuer kein Limit), Pflicht bei below_limit (z. B. 14). Gilt fuer das Block-Mittel.
+  switch_entities:
+    name: Shelly Switch-Entity-IDs (fuer Taktschutz / active_since)
+    description: "Optional: Deine Shelly-Schalter im Format switch.name (z. B. switch.keller_shelly_warmepumpe_links). Verhindert Takten auch nach WLAN-Reconnect."

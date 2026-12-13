@@ -1,5 +1,5 @@
 name: stroooomer
-version: "0.1.0"
+version: "0.2.0"
 slug: stroooomer
 description: Lokaler Strompreis-Server, Ladeplaner und Waermepumpen-Signal (EPEX DE-LU) fuer Home Assistant
 url: https://github.com/twelve-digital-de/stroooomer-ha-addon
@@ -11,6 +11,7 @@ arch:
 startup: services
 boot: auto
 init: false
+homeassistant_api: true
 ingress: true
 ingress_port: 3030
 panel_title: stroooomer
@@ -18,7 +19,20 @@ panel_icon: mdi:flash
 ports:
   3030/tcp: null
 ports_description:
-  3030/tcp: Optionaler direkter LAN-Zugriff (fuer HA-Ingress und internen REST-Sensor nicht erforderlich)
+  3030/tcp: Optionaler direkter LAN-Zugriff (fuer HA-Ingress und Direkt-Push nicht erforderlich)
 map: []
-options: {}
-schema: {}
+options:
+  push_to_ha: true
+  mode: daily_hours
+  hours_per_day: 6
+  min_block_minutes: "120"
+  limit_ct_kwh: ""
+  switch_entities: []
+schema:
+  push_to_ha: bool
+  mode: list(daily_hours|below_limit)
+  hours_per_day: float(0.25,24)
+  min_block_minutes: list(0|30|60|120|180|240)
+  limit_ct_kwh: str?
+  switch_entities:
+    - match(^switch\.[a-z0-9_]+$)
