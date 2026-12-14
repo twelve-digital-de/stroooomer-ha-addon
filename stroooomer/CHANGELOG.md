@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.1
+
+- Fix weekday baseload separation when heat-pump power sensors only cover part of the household's history (preventing WP double-counting across wide `below_limit` windows so 24 h demand forecasts accurately match learned weekday kWh).
+- Keep `sensor.stroooomer_akku_ziel_soc` at the current SoC (instead of `0 %`) when no grid-charge window is scheduled.
+
 ## 0.6.0
 
 - Add self-learning 7x24 weekday household load profiling from Home Assistant Long-Term Statistics (seasonally weighted toward recent weeks, cleanly separating historical heat-pump load to avoid double-counting with planned WP blocks).
