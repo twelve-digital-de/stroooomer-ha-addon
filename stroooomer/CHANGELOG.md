@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Self-calibrating local PV & shading forecast (Zero-Config): automatically reads up to 1 year of hourly PV Long-Term Statistics from Home Assistant, fits East/West roof geometry plus a 2D empirical shading mask S(azimuth, elevation), and generates 15-minute DWD ICON-D2 solar forecasts for both the Cockpit and the Battery Shadow Simulator (with 1-click Lokal/Solcast toggle and automatic out-of-sample accuracy benchmark).
+- Interactive 360-degree Sun Path & Learned Shading Sky-Dome inside the Cockpit (worldwide, synchronized with live sun marker and direct click/drag time scrubbing).
+- Interactive 1m-LiDAR 3D Shadow Map (150x150 m around the house, auto-cached locally from OpenGeodata NRW DOM1/DGM1 where available) with 2D top-down + 3D isometric views, season presets (Today / Jun 21 / Sep 22 / Nov 10 / Dec 21), time slider, and real-time day animation at 60fps.
+
 ## 0.4.2
 
 - Fix below_limit block optimizer bug where a continuous overnight cheap window could be split by a 15-minute OFF gap around midnight to pull expensive evening/morning boundary slots into exact min-length blocks. All below_limit blocks now strictly start and end on slots below the configured limit while still bridging interior spikes.
