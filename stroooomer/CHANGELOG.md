@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+- Fix below_limit block optimizer bug where a continuous overnight cheap window could be split by a 15-minute OFF gap around midnight to pull expensive evening/morning boundary slots into exact min-length blocks. All below_limit blocks now strictly start and end on slots below the configured limit while still bridging interior spikes.
+- Show an inline timestamp and value pill directly on the clicked/tapped crosshair inside all 6 Cockpit timeline charts (including full planned block window on the WP Plan chart) and in the 7-day forecast chart.
+- Keep the Cockpit synchronized cursor bar sticky while scrolling on tablets/iPads and preserve the tapped timestamp across 60s background refreshes.
+
 ## 0.4.1
 
 - Fix right-edge overflow of watt values in the Cockpit "Live-Leistung" panel across desktop and tablet widths (balanced 50/50 split, flexible LED bar grid, and card overflow clipping).
