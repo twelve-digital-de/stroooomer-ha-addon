@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- **Frei editierbares Mindest-Zeitfenster (0 bis 24 Stunden):** Im Tab **WP / Home Assistant** und im **Ladeplaner** laesst sich das Mindest-Zeitfenster jetzt frei in 0,25-h-Schritten eingeben (inkl. Schnell-Chips wie `2 h`, `4 h`, `6 h`, `7 h`, `8 h`), statt auf 4 Stunden begrenzt zu sein. Auch das Add-on-Konfigurationsschema akzeptiert beliebige Minutenzahlen (`0` bis `1440`).
+- **Klarere Schaltmodus-Wahl:** Zwei direkte Modus-Buttons (**Guenstige Fenster (< Limit)** ohne feste Betriebsdauer vs. **Feste Laufzeit / Tag**) machen sofort sichtbar, wann das Feld „Laufzeit pro Tag“ gar nicht noetig ist.
+- **Saubere Automations-Anzeige in Home Assistant:** Das generierte Automation-YAML prueft jetzt ueber Top-Level-`conditions:`, ob wirklich ein Shelly geschaltet werden muss - der periodische 5-Minuten-Heartbeat-Check markiert die Automation dadurch nicht mehr faelschlich als „Ausgefuehrt“.
+
 ## 0.3.0
 
 - **Home Assistant Switch-Picklist direkt im UI:** Im Tab **WP / Home Assistant** listet `stroooomer` alle vorhandenen `switch.*`-Schalter aus Home Assistant mit Friendly Name, aktuellem Live-Status (`EIN` / `AUS` / `Offline`) und Suchfilter auf (ausgewaehlte und Shelly-/Waermepumpen-Schalter stehen ganz oben). Kein Abtippen von Entity-IDs mehr noetig.

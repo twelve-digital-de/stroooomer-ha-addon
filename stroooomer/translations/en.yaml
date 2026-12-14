@@ -9,8 +9,8 @@ configuration:
     name: Daily runtime in hours (daily_hours only)
     description: Multiple of 0.25 between 0.25 and 24 (e.g. 6 for 6 hours per day).
   min_block_minutes:
-    name: Minimum contiguous block duration (minutes)
-    description: "120 = 2-hour contiguous blocks (recommended for heat pumps); 0 = flexible 15-minute slots."
+    name: Minimum contiguous block duration (minutes, 0 to 1440)
+    description: "Multiple of 15 minutes (e.g. 120 = 2 h, 240 = 4 h, 420 = 7 h contiguous blocks; 0 = flexible 15-minute slots)."
   limit_ct_kwh:
     name: Price limit in ct/kWh (wholesale net)
     description: Optional for daily_hours (leave empty for no cap), required for below_limit (e.g. 14). Applies to the block mean.

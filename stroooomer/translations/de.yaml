@@ -9,11 +9,11 @@ configuration:
     name: Laufzeit pro Tag in Stunden (nur bei daily_hours)
     description: Vielfaches von 0.25 zwischen 0.25 und 24 (z. B. 6 fuer 6 Stunden pro Tag).
   min_block_minutes:
-    name: Mindest-Zeitfenster in Minuten (Block am Stueck)
-    description: "120 = 2 Stunden am Stueck (empfohlen fuer Waermepumpen); 0 = flexible 15-Minuten-Slots."
+    name: Mindest-Zeitfenster in Minuten (Block am Stueck, 0 bis 1440)
+    description: "Vielfaches von 15 Minuten (z. B. 120 = 2 h, 240 = 4 h, 420 = 7 h am Stueck; 0 = flexible 15-Min-Slots)."
   limit_ct_kwh:
     name: Preislimit in ct/kWh (Boersenpreis netto)
     description: Optional bei daily_hours (leer lassen fuer kein Limit), Pflicht bei below_limit (z. B. 14). Gilt fuer das Block-Mittel.
   switch_entities:
     name: Shelly Switch-Entity-IDs (fuer Taktschutz / active_since)
-    description: "Optional: Deine Shelly-Schalter im Format switch.name (z. B. switch.keller_shelly_warmepumpe_links). Verhindert Takten auch nach WLAN-Reconnect."
+    description: "Optional: Deine Shelly-Schalter im Format switch.name (z. B. switch.wp_shelly_links). Verhindert Takten auch nach WLAN-Reconnect."

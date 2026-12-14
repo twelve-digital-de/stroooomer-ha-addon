@@ -1,4 +1,4 @@
-# stroooomer Home Assistant Add-on (v0.3.0)
+# stroooomer Home Assistant Add-on (v0.3.1)
 
 `stroooomer` laeuft komplett lokal auf deinem Home Assistant Host (Raspberry Pi, HA Green/Yellow, NUC oder Proxmox) und funktioniert **ohne `configuration.yaml` und ohne SSH** komplett vom Tablet oder Browser aus:
 
@@ -11,7 +11,7 @@
 
 1. Das Add-on **Starten** und **In Seitenleiste anzeigen** aktivieren (Standard-Konfiguration unter **Einstellungen -> Add-ons -> stroooomer -> Konfiguration** ist sofort startklar).
 2. In der Seitenleiste **stroooomer -> WP / Home Assistant** oeffnen:
-   - **Schaltmodus** (`daily_hours` oder `below_limit`), **Stunden / Preislimit** und **Mindest-Zeitfenster** (z. B. `2 Stunden` fuer Waermepumpen) waehlen.
+   - **Schaltmodus** (**Guenstige Fenster (< Limit)** ohne feste Betriebsdauer oder **Feste Laufzeit / Tag**), **Preislimit** und **Mindest-Zeitfenster** (frei editierbar von 0 bis 24 Stunden, z. B. `2 h`, `4 h` oder `7 h`) waehlen.
    - Deine Shelly-Schalter direkt in der **Picklist** ankreuzen (z. B. `switch.wp_shelly_links`, `switch.wp_shelly_rechts`) und bei Bedarf den **Offline-Fallback** waehlen (`AUS` fuer SG-Ready Boost / Normalbetrieb oder `EIN` fuer direkte Stromversorgung).
    - Auf **Fuer Home Assistant aktivieren & speichern** tippen: die Regel wird dauerhaft gespeichert und sofort an Home Assistant gepusht.
 3. Auf **Automation-YAML kopieren** tippen und unter **Einstellungen -> Automatisierungen -> Neue Automatisierung -> 3 Punkte -> Als YAML bearbeiten** einfuegen und speichern. (Wenn du spaeter in der Picklist andere Schalter oder den Offline-Fallback aenderst, das aktualisierte Automation-YAML einmal neu einfuegen; reine Regel-Aenderungen an Modus, Stunden, Blocklaenge oder Limit wirken sofort ohne Aenderung an der Automation.)

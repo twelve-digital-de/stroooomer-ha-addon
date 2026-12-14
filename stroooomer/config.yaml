@@ -1,5 +1,5 @@
 name: stroooomer
-version: "0.3.0"
+version: "0.3.1"
 slug: stroooomer
 description: Lokaler Strompreis-Server, Ladeplaner und Waermepumpen-Signal (EPEX DE-LU) fuer Home Assistant
 url: https://github.com/twelve-digital-de/stroooomer-ha-addon
@@ -32,7 +32,7 @@ schema:
   push_to_ha: bool
   mode: list(daily_hours|below_limit)
   hours_per_day: float(0.25,24)
-  min_block_minutes: list(0|30|60|120|180|240)
+  min_block_minutes: match(^(0|[1-9][0-9]{0,3})$)
   limit_ct_kwh: str?
   switch_entities:
     - match(^switch\.[a-z0-9_]+$)
