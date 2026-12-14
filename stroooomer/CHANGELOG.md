@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0
+
+- Add self-learning 7x24 weekday household load profiling from Home Assistant Long-Term Statistics (seasonally weighted toward recent weeks, cleanly separating historical heat-pump load to avoid double-counting with planned WP blocks).
+- Upgrade Ladeplaner and Cockpit battery projection to an exact 15-minute backward Dynamic Programming (DP) rolling 12 h / 24 h optimizer that automatically schedules 0, 1, or 2+ daily AC grid-charge windows while accounting for local PV forecasts, roundtrip efficiency, feed-in tariff, and battery wear.
+- Add an Out-of-Band Boost control ("fill battery to X% within the next Y hours", e.g. for Sauna or high-demand events) with quick presets, live feasibility checks, and synchronized Cockpit SoC projection.
+- Publish native Shadow-Mode Home Assistant battery advisor entities (`binary_sensor.stroooomer_akku_laden` and `sensor.stroooomer_akku_ziel_soc`), safely conflict-free alongside external battery controllers such as 1KOMMA5 Heartbeat.
+
 ## 0.5.1
 
 - Upgrade the interactive 3D Shadow Map with real 10 cm true-color aerial orthophotos (OpenGeodata NRW WMS NW DOP, pixel-aligned to the 1 m DOM1/DGM1 LiDAR tile, cached locally without storing coordinates).
