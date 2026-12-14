@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.0
+
+- **Neuer Tab „Cockpit“ (72-h-EMS-Visualisierung im Dark-Grafana/EOS-Stil):** 7 synchronisierte SVG-Panels (-12 h Ist bis +60 h Prognose) mit gemeinsamem Crosshair, oranger Jetzt-Linie und violetter Day-Ahead-Grenze:
+  1. **Entscheidungen & Waermepumpen** (Gantt-Swimlanes fuer WP Ist, WP Plan, Akku-Entladen, HA-AI-Entscheidungen und Go-Shadow-AC).
+  2. **Verbraucher · Letzte 5 Tage** (gestapeltes kWh-Balkendiagramm mit Mitternachts-Split & 5-Tage-Mittel) + **Live-Leistung** (12-Segment-LED-Watt-Meter).
+  3. **Strompreis · 72 h** (Brutto-Endpreis oder Boerse netto, Farbflaeche aus Day-Ahead + 7-Tage-Prognose, Einspeiseverguetung & WP-Limit).
+  4. **Last & PV-Prognose · 72 h** (echte Hauslast/PV-History + mehrtaegige Solcast-PV-Prognose + geplante WP-Last).
+  5. **Batterie SoC & Leistung · 72 h** (echter SoC/Leistung + rein lesende Go-Shadow-SoC-Prognose inkl. PV-Ueberschuss & Verschleissfilter).
+  6. **Temperatur · 72 h** (lokale HA-Temperatursensoren + 72-h-Open-Meteo-Prognose, HA-Standort nur per Opt-in).
+  7. **Waermepumpen: Ist & Plan · 72 h** (echte 15-Min-WP-Leistungsbalken vs. geplante `stroooomer`-Bloecke).
+- **Brutto-Endpreis-Umrechnung & Auto-Discovery:** Erkennt lokale Home-Assistant-Sensoren (dynamische Preissensoren mit `grid_costs`/`vat_rate`, Batteriespeicher, PV, Solcast `detailedForecast`, Shelly-Verbraucher, Temperaturen) automatisch ueber Supervisor Ingress - komplett ohne zusaetzliche Konfiguration.
+
 ## 0.3.1
 
 - **Frei editierbares Mindest-Zeitfenster (0 bis 24 Stunden):** Im Tab **WP / Home Assistant** und im **Ladeplaner** laesst sich das Mindest-Zeitfenster jetzt frei in 0,25-h-Schritten eingeben (inkl. Schnell-Chips wie `2 h`, `4 h`, `6 h`, `7 h`, `8 h`), statt auf 4 Stunden begrenzt zu sein. Auch das Add-on-Konfigurationsschema akzeptiert beliebige Minutenzahlen (`0` bis `1440`).
