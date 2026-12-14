@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1
+
+- Upgrade the interactive 3D Shadow Map with real 10 cm true-color aerial orthophotos (OpenGeodata NRW WMS NW DOP, pixel-aligned to the 1 m DOM1/DGM1 LiDAR tile, cached locally without storing coordinates).
+- Composite smooth anti-aliased 3D-LiDAR shadows directly over the real aerial photo in 2D top-down view and photo-texture extruded roofs and trees in 3D isometric view (with a Luftbild/Höhenmodell toggle and improved roughness-aware roof vs. tree classification).
+- Add a default Nah (75 m) close-up zoom alongside Umfeld (150 m), an interactive Dach-Pin button to fine-tune the roof position on the map with live 1 m horizon recomputation, and a helpful warning banner if the Home Assistant Home zone sits off-roof.
+- Immediately reload changed Home Assistant Home-zone coordinates on calibration (and lower the location cache TTL to 2 minutes), and prevent peak label collisions in the Sky-Dome around solstices.
+
 ## 0.5.0
 
 - Self-calibrating local PV & shading forecast (Zero-Config): automatically reads up to 1 year of hourly PV Long-Term Statistics from Home Assistant, fits East/West roof geometry plus a 2D empirical shading mask S(azimuth, elevation), and generates 15-minute DWD ICON-D2 solar forecasts for both the Cockpit and the Battery Shadow Simulator (with 1-click Lokal/Solcast toggle and automatic out-of-sample accuracy benchmark).
