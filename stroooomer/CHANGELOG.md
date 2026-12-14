@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1
+
+- Fix right-edge overflow of watt values in the Cockpit "Live-Leistung" panel across desktop and tablet widths (balanced 50/50 split, flexible LED bar grid, and card overflow clipping).
+- Show concise "WP links" / "WP rechts" labels in Live-Leistung (with full sensor name on hover) and widen the desktop Cockpit shell slightly for crisper charts.
+
 ## 0.4.0
 
 - **Neuer Tab „Cockpit“ (72-h-EMS-Visualisierung im Dark-Grafana/EOS-Stil):** 7 synchronisierte SVG-Panels (-12 h Ist bis +60 h Prognose) mit gemeinsamem Crosshair, oranger Jetzt-Linie und violetter Day-Ahead-Grenze:
