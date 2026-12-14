@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2
+
+- Improve smartphone and Home Assistant Companion App responsiveness: switch the mobile tab bar to a sleek single-row scrollable strip (reclaiming ~80 px at the top), replace remaining `1fr` stacked grids with `minmax(0, 1fr)` plus `min-width: 0` on cards/panels, make Ladeplaner mode toggles and KPI subtitles wrap cleanly without truncation, set form inputs to `16px` to prevent iOS auto-zoom, and add `touch-action: manipulation` on the 3D shadow map canvas.
+
 ## 0.6.1
 
 - Fix weekday baseload separation when heat-pump power sensors only cover part of the household's history (preventing WP double-counting across wide `below_limit` windows so 24 h demand forecasts accurately match learned weekday kWh).
