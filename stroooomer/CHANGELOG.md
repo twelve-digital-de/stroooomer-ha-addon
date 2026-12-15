@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.5
+
+- Upgrade the self-learning 7x24 weekday load profile (v3) to a tight rolling seasonal Gaussian window (~+-45 days around the current calendar date), ensuring opposite-season habits (such as summer midday oven use on Sun/Mon) do not dilute winter profiles and automatically return in summer.
+- Add a conservative 50 % of nominal heat-pump power to predicted household load inside planned WP release windows (automatically muted during summer when 14-day WP telemetry confirms heating is off).
+- Make all six 72-hour Cockpit timeline charts full-width with identical SVG dimensions and margins (`W=960, ml=98, mr=46`) so midnight, now, Day-Ahead, and crosshair lines align vertically pixel-for-pixel across every graph.
+
 ## 0.6.4
 
 - Self-learning real-world battery roundtrip efficiency (RTE) from Home Assistant Long-Term Statistics: automatically detects cumulative battery charge/discharge energy counters (with automatic power-integration fallback) and fits a seasonal (~30-day SoC-matched) + 12-month empirical-Bayes RTE.
