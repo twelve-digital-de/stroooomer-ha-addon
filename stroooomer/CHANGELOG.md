@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.4
+
+- Self-learning real-world battery roundtrip efficiency (RTE) from Home Assistant Long-Term Statistics: automatically detects cumulative battery charge/discharge energy counters (with automatic power-integration fallback) and fits a seasonal (~30-day SoC-matched) + 12-month empirical-Bayes RTE.
+- Feed the learned efficiency directly into the Go DP battery optimizer, Cockpit 60 h shadow projection, Ladeplaner badges/details, and pushed Home Assistant sensor attributes (`roundtrip_eff_pct`, `roundtrip_eff_learned`, `roundtrip_eff_detail`), automatically tightening winter grid-arbitrage thresholds instead of relying on a fixed 88 % assumption.
+
 ## 0.6.3
 
 - Remember the last opened view (e.g. Cockpit) across reloads and devices via `localStorage` and persistent Home Assistant add-on preferences (`/api/web/ha-layout`).
