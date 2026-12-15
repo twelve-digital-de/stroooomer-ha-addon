@@ -1,5 +1,5 @@
 name: stroooomer
-version: "0.6.6"
+version: "0.6.7"
 slug: stroooomer
 description: Lokaler Strompreis-Server, Ladeplaner und Waermepumpen-Signal (EPEX DE-LU) fuer Home Assistant
 url: https://github.com/twelve-digital-de/stroooomer-ha-addon

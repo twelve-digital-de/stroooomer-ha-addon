@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.7
+
+- Add configurable `Mindestpause zwischen zwei Fenstern` (`min_pause_minutes`, 0-24 h in 0.25-h steps, quick chips `Aus (0 h)` / `2 h` / `4 h` / `5 h` / `6 h` / `8 h`) in the `WP / Home Assistant` tab, enforcing a minimum OFF interruption between any two heat-pump windows in both `below_limit` (open-end minimum-runtime blocks) and `daily_hours` modes.
+- Add symmetric `inactiveSince` cooldown hold protection in `haBridge` and `EvaluateSignal`, eliminating inefficient short midday restarts (such as 1-hour midday dips) while preserving existing saved UI rules cleanly across upgrades.
+
 ## 0.6.6
 
 - Add two-tier configurable battery reserve floors in the 15-minute DP optimizer and under "Tarif & Akku": `Haus Min-SoC (%)` (default `0 %`, allowing normal household load to use the full battery) and `WP-Batterie-Reserve (%)` (default `10 %`, preventing planned heat-pump load from draining the house reserve band).
