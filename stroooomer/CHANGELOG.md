@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.6
+
+- Add two-tier configurable battery reserve floors in the 15-minute DP optimizer and under "Tarif & Akku": `Haus Min-SoC (%)` (default `0 %`, allowing normal household load to use the full battery) and `WP-Batterie-Reserve (%)` (default `10 %`, preventing planned heat-pump load from draining the house reserve band).
+- Display a dashed `WP-Reserve` reference line in both the Cockpit battery projection and Ladeplaner timeline, persist overrides in Home Assistant add-on preferences, and publish `min_soc_pct` and `wp_min_soc_pct` attributes on the native HA battery sensors.
+
 ## 0.6.5
 
 - Upgrade the self-learning 7x24 weekday load profile (v3) to a tight rolling seasonal Gaussian window (~+-45 days around the current calendar date), ensuring opposite-season habits (such as summer midday oven use on Sun/Mon) do not dilute winter profiles and automatically return in summer.
