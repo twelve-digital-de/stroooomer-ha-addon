@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0
+
+- Redesign top navigation into 6 clear tabs: `Cockpit`, `Bilanz`, `Ladeplaner`, `Steuerung`, `7-Tage-Prognose`, and `Marktpreise` (preserving saved `last_view` preferences and `#hash` URLs).
+- Add the new `Bilanz` tab (`GET /api/web/bilanz`) backed by Home Assistant 12-month Long-Term Statistics: real monthly dynamic-vs-fixed tariff comparison with configurable Fixtarif benchmark, 45-day AC grid-charge / Heartbeat audit using learned real-world battery roundtrip efficiency, and self-learned outside-temperature heat-pump heating curve `WP(T_außen)`.
+- Add `Beste Startzeit` mode inside `Ladeplaner` with 1-click household appliance presets (Waschmaschine, Trockner, Spülmaschine, Sauna, Klimaanlage Boost) ranked against local PV shading forecast, battery SoC, and dynamic gross prices, plus a 24-hour negative-price and PV-surplus alert banner.
+- Enhance `Steuerung` (`WP / Home Assistant`) with a live Hybrid bivalence calculator (gas vs. heat pump using live outside temperature + real grid costs/VAT with 1-click "Als WP-Limit übernehmen"), automatic Solvis SC3 status discovery (ready for January Modbus Port 502 activation while isolating Vorlauf/Puffer sensors from cellar room-temperature discovery), and Stage-2 readiness tracking for Schaltgruppe 2 and direct SolarEdge Modbus control.
+
 ## 0.6.7
 
 - Add configurable `Mindestpause zwischen zwei Fenstern` (`min_pause_minutes`, 0-24 h in 0.25-h steps, quick chips `Aus (0 h)` / `2 h` / `4 h` / `5 h` / `6 h` / `8 h`) in the `WP / Home Assistant` tab, enforcing a minimum OFF interruption between any two heat-pump windows in both `below_limit` (open-end minimum-runtime blocks) and `daily_hours` modes.
