@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3
+
+- Remember the last opened view (e.g. Cockpit) across reloads and devices via `localStorage` and persistent Home Assistant add-on preferences (`/api/web/ha-layout`).
+- Add customizable Cockpit card layout: long-press (~480 ms) on any chart card or tap the new `Layout` button to reorder cards (via touch/mouse drag handle or 1-tap up/down arrows), hide unused panels (such as 3D Shadow Map / Sky-Dome) into a compact bottom restore tray, or reset to the default layout.
+
 ## 0.6.2
 
 - Improve smartphone and Home Assistant Companion App responsiveness: switch the mobile tab bar to a sleek single-row scrollable strip (reclaiming ~80 px at the top), replace remaining `1fr` stacked grids with `minmax(0, 1fr)` plus `min-width: 0` on cards/panels, make Ladeplaner mode toggles and KPI subtitles wrap cleanly without truncation, set form inputs to `16px` to prevent iOS auto-zoom, and add `touch-action: manipulation` on the 3D shadow map canvas.
