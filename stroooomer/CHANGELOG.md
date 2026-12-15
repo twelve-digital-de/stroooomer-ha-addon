@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.2
+
+- Add second `Bilanz` chart view: `24 Monate (-12 / +12)` showing up to 12 individual past measured months plus 12 individual projected future months (anchored to the household's own prior-year months and calibrated German DE-LU seasonal curves for missing months), separated by a `HEUTE` divider.
+- Add a 3-scenario 12-month tariff decision summary (`12 Monate Dynamisch` vs. `12 Monate Fixtarif` vs. `Saison-Wechsel Winter Fix / Sommer Dynamisch`) directly above the 24-month chart.
+
+## 0.7.1
+
+- Add silent local 15-minute ex-ante shadow logging inside `/data/shadow-log.jsonl` (never leaves the local Home Assistant host, auto-pruned at 210 days, deduplicated per 15-minute slot across restarts), recording live Heartbeat battery signals, real power/SoC/price telemetry, and stroooomer's live battery/PV/load plan for an objective fair comparison over winter.
+- Add Ingress-only `GET /api/web/shadow-log-summary` inspection endpoint.
+
 ## 0.7.0
 
 - Redesign top navigation into 6 clear tabs: `Cockpit`, `Bilanz`, `Ladeplaner`, `Steuerung`, `7-Tage-Prognose`, and `Marktpreise` (preserving saved `last_view` preferences and `#hash` URLs).
