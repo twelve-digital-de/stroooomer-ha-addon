@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.1
+
+- Persist hybrid bivalence calculator settings (gas price Hs, condensing boiler efficiency % Hs, and auto vs. manual heat-pump COP such as Ochsner Europa Mini IWP 3.16) atomically in add-on preferences (`POST /api/web/ha-bivalence`) and browser storage so values survive reloads and updates, with clear Hi-vs-Hs condensing-boiler guidance.
+- Add Dimension-B heat-pump switching ("Akku-Reichweiten-Freigabe", opt-in toggle in `Steuerung`): runs a causal 15-minute battery + PV reach simulation until the next cheap market-price window, with configurable turn-on SoC buffer (default 5 %), optional PV-only winter AC-battery guard, `MinPauseMinutes` cooldown protection, live `WPMinSoC` reserve safety stop, live kWh readout in `Steuerung`, Cockpit WP plan integration, and `trigger_dimension` / `battery_reach_*` Home Assistant sensor attributes.
+
 ## 0.8.0
 
 - Add EnWG 14a Modul-1 and Modul-3 HEMS support with German VNB presets (Westnetz, Bayernwerk, Netze BW, E.DIS, plus custom profiles), time-variable NT/ST/HT gross grid fees, hard >= 4.2 kW dimming-limit enforcement, and an EEG non-export safeguard (`block_grid_export`).
