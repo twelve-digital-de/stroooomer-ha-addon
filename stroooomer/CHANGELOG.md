@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.3
+
+- Upgrade `below_limit` open-end block optimizer (`selectBelowLimit`) to a backward DP that enforces both no net-expensive trailing suffix and no net-expensive leading prefix before valid standalone starts: genuine short interior price outliers are still bridged cleanly, while cheap overnight credit can no longer subsidize a multi-hour expensive morning or evening peak.
+- Clarify the Ladeplaner PV KPI label as `PV-Ertrag (nächste 12/24 h)` (`rollierend ab jetzt`) to clearly distinguish it from the Cockpit full-day `PV Heute` total.
+
 ## 0.8.2
 
 - Align `buildBatteryPlan` WP market-window evaluation to full Berlin delivery days (starting from midnight rather than `nowSlot`) so Dimension-B battery-reach detection matches `binary_sensor.stroooomer_wp_freigabe` and Cockpit 100 % during mid-block evaluations.
