@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.4
+
+- Add a synchronized 72-hour `Solvis Heizung, Puffer & Brenner` panel to the Cockpit (shown automatically whenever a Solvis controller is online in Home Assistant, placed directly below the WP Plan with pixel-aligned vertical time axes, reorderable/hideable via Layout): plots Warmwasserpuffer (S1), Heizungspuffer oben (S4), Heizungspuffer unten (S9), Vorlauf HK 1 (S12), gas burner modulation bars (0-100 % on right axis), HK 1 pump activity strip, and thermal buffer stored energy (kWh).
+- Fix Solvis hot-water discovery (`°C` unit & range check so `warmwasser_volumenstrom_s18` in `l/min` or disconnected `250 °C` sensors never overwrite Warmwasserpuffer S1), and display stored kWh, burner modulation %, and HK 1 pump status in `Steuerung -> Solvis SC3`.
+
 ## 0.8.3
 
 - Upgrade `below_limit` open-end block optimizer (`selectBelowLimit`) to a backward DP that enforces both no net-expensive trailing suffix and no net-expensive leading prefix before valid standalone starts: genuine short interior price outliers are still bridged cleanly, while cheap overnight credit can no longer subsidize a multi-hour expensive morning or evening peak.
