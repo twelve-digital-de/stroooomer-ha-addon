@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2
+
+- Align `buildBatteryPlan` WP market-window evaluation to full Berlin delivery days (starting from midnight rather than `nowSlot`) so Dimension-B battery-reach detection matches `binary_sensor.stroooomer_wp_freigabe` and Cockpit 100 % during mid-block evaluations.
+
 ## 0.8.1
 
 - Persist hybrid bivalence calculator settings (gas price Hs, condensing boiler efficiency % Hs, and auto vs. manual heat-pump COP such as Ochsner Europa Mini IWP 3.16) atomically in add-on preferences (`POST /api/web/ha-bivalence`) and browser storage so values survive reloads and updates, with clear Hi-vs-Hs condensing-boiler guidance.
