@@ -1,7 +1,7 @@
-name: stroooomer
-version: "0.8.4"
+name: Kilowert
+version: "0.9.0"
 slug: stroooomer
-description: Lokaler Strompreis-Server, Ladeplaner und Waermepumpen-Signal (EPEX DE-LU) fuer Home Assistant
+description: Kilowert - Lokales Energie-Management, Strompreis-Cockpit, Ladeplaner und Waermepumpen-Steuerung (EPEX DE-LU) fuer Home Assistant
 url: https://github.com/twelve-digital-de/stroooomer-ha-addon
 image: ghcr.io/twelve-digital-de/stroooomer-ha-addon
 arch:
@@ -14,7 +14,7 @@ init: false
 homeassistant_api: true
 ingress: true
 ingress_port: 3030
-panel_title: stroooomer
+panel_title: Kilowert
 panel_icon: mdi:flash
 ports:
   3030/tcp: null

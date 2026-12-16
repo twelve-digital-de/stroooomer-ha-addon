@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Rebrand `stroooomer` to **Kilowert** (*Mehr aus jeder Kilowattstunde.*) with the new 4-quarter-hour petrol/gold mark, Light-Mode-First design tokens (Warmweiß `#F7F6F2` / Weiß `#FFFFFF` / Petrol `#0F5C55`), and a 1-click Dark Mode toggle in the topbar.
+- Add the new 5-second **Heute** Hero Card at the top of the Cockpit (plain-German live status, gross electricity price, battery charge level + plain-German efficiency readout, solar/house summary, and next scheduled action) plus an `Einfach | Profi` view toggle (automatically keeping `Profi` active in Home Assistant Ingress so existing customized 72h layouts stay unchanged).
+- Simplify tab labels (`Heute`, `Geld`, `Ladeplaner`, `Steuerung`, `7-Tage`, `Preise`) and jargon across all views while keeping add-on `slug: stroooomer`, options/schema, `#hash` routes, and all Home Assistant entity IDs (`binary_sensor.stroooomer_wp_freigabe`, `sensor.stroooomer_wp_status`, etc.) 100 % unchanged for seamless zero-downtime upgrades.
+
 ## 0.8.4
 
 - Add a synchronized 72-hour `Solvis Heizung, Puffer & Brenner` panel to the Cockpit (shown automatically whenever a Solvis controller is online in Home Assistant, placed directly below the WP Plan with pixel-aligned vertical time axes, reorderable/hideable via Layout): plots Warmwasserpuffer (S1), Heizungspuffer oben (S4), Heizungspuffer unten (S9), Vorlauf HK 1 (S12), gas burner modulation bars (0-100 % on right axis), HK 1 pump activity strip, and thermal buffer stored energy (kWh).
