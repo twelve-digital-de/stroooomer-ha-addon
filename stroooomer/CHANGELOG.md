@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+- Add EnWG 14a Modul-1 and Modul-3 HEMS support with German VNB presets (Westnetz, Bayernwerk, Netze BW, E.DIS, plus custom profiles), time-variable NT/ST/HT gross grid fees, hard >= 4.2 kW dimming-limit enforcement, and an EEG non-export safeguard (`block_grid_export`).
+- Wire Modul-3 price deltas and dimming limits directly into Cockpit 72h gross prices, the 15-minute DP battery optimizer, Ladeplaner timeline (showing a mint NT / amber HT tariff ribbon), persistent HA add-on preferences (`POST /api/web/ha-enwg14a`), and automatic discovery of `sensor.*_enwg14a_module`.
+- Add a 4-way EnWG 14a annual tariff simulator inside `Bilanz` comparing Dynamic (without 14a), Fixed + Modul 1, Dynamic + Modul 1 & 3, and Fixed + Modul 1 & 3 on real measured hourly NT/ST/HT grid-import shares and learned battery roundtrip efficiency.
+- Add the weekly DE-LU `stroooomer`-Strombriefing (`/briefing`, `/api/web/briefing`) for Cloud deployments (kept hidden inside local Home Assistant Ingress so local installations stay clutter-free).
+
 ## 0.7.2
 
 - Add second `Bilanz` chart view: `24 Monate (-12 / +12)` showing up to 12 individual past measured months plus 12 individual projected future months (anchored to the household's own prior-year months and calibrated German DE-LU seasonal curves for missing months), separated by a `HEUTE` divider.
