@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1
+
+- Update Solvis Cockpit chart colors for crisp readability in both Light and Dark modes: `Vorlauf HK 1 (S12)` is now black (`#111827` in Light mode, `#f8fafc` in Dark mode), and `Gasbrenner (%)` uses consistent solid signal red (`#dc2626`) across bars (`0.72` opacity), right axis, and legend so bars match the legend 1:1.
+
 ## 0.9.0
 
 - Rebrand `stroooomer` to **Kilowert** (*Mehr aus jeder Kilowattstunde.*) with the new 4-quarter-hour petrol/gold mark, Light-Mode-First design tokens (Warmweiß `#F7F6F2` / Weiß `#FFFFFF` / Petrol `#0F5C55`), and a 1-click Dark Mode toggle in the topbar.
