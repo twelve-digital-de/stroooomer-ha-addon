@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.4
+
+- Add per-device Cockpit timeframe controls inside `Layout` (persisted locally per device in `localStorage` so iPhone, iPad, and desktop each keep their own ideal readability setting): choose `24 h`, `48 h`, `60 h`, or `72 h`, and switch between `Mit 12 h Historie` and `Ab jetzt` (future-only view, e.g. next 24 h on iPhone without past history).
+- Extend server Cockpit forecast horizon to 72 h (`cockpitFutureSlots = 288`, 84 h total buffer) so every timeframe works full-length both with and without 12 h history, with adaptive Berlin time ticks (3 h / 6 h / 12 h), dynamic panel titles, instant client-side re-slicing across all aligned timeline charts, and Hero card still evaluating the full forecast horizon.
+
 ## 0.9.3
 
 - Add automatic SHA-256 content-hash cache busting (`?v=<hash>`, `ETag`, `304`, and `immutable` caching on versioned assets; `no-store` on HTML and unversioned asset requests) across all embedded HTML, JS, CSS, and SVG assets.
