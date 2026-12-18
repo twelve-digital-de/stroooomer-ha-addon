@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.9.3
+
+- Add automatic SHA-256 content-hash cache busting (`?v=<hash>`, `ETag`, `304`, and `immutable` caching on versioned assets; `no-store` on HTML and unversioned asset requests) across all embedded HTML, JS, CSS, and SVG assets.
+- Emit `X-Kilowert-Build` on `/api/web/*` responses and automatically refresh already-open browser/iPad tabs once after an add-on update (loop-guarded via `sessionStorage` and paused while typing in form fields) so updates take effect without manual reload.
+
 ## 0.9.2
 
 - Fix battery DP hold logic (`ActHold`) when AC grid charging is rightly unprofitable: pure discharge holding (covering household load from the grid during cheaper hours to preserve stored SoC for pricier peak slots) incurs zero extra conversion loss or battery wear, so it is no longer discarded by the 5-cent AC-charge gate or drowned out by per-slot penalties.
