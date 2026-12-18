@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.10.0
+
+- **Dual-Path Battery Roundtrip Efficiency (PV-DC vs. Grid-AC):** Learn separate DC-PV and AC-grid-charge efficiencies from historical Home Assistant battery cycles via throughput-weighted 2-source OLS regression (`BatteryEffVersion = 2`, backwards-compatible with v1 profiles), use exact dual-path conversion losses in the battery DP optimizer, and display the live AC grid arbitrage break-even spread in the Ladeplaner UI.
+- **Solvis Thermal Buffer ("Second Battery") + Real Heat Balance + Dynamic Hybrid Bivalence:** Evaluate live Solvis thermal buffer fill level, headroom kWh, preheat recommendations, and dynamic outside-/flow-temperature `COP(T_out, T_flow)` in the Cockpit and Bilanz/Steuerung views. Compute real 7-day and 30-day heat mix (`WP + Gas + physical Solarthermie S17 * Delta-T(S5-S6)`) via non-blocking async background LTS fetching, bypassing the upstream `solvis_control` Modbus register bug.
+- **§ 14a EnWG Modul 1 + Modul 3 in Potential-Rechner:** Auto-detect regional VNB tariff presets (Westnetz, Bayernwerk, Netze BW, E.DIS) from pin coordinates, model statutory `> 4.2 kW` eligibility and toggleable Modul 1 + Modul 3 time-variable grid fees in the 8,760-hour EPEX backtest, and show signed Modul 3 uplift and Winter-NT kWh metrics.
+- **Competitor / Heartbeat Shadow-Mode Benchmark & Printable 14-Day Report:** Add a balance-closed causal replay benchmark (`GET /api/web/shadow-benchmark`), a Bilanz challenge card, and a print/PDF-ready standalone report (`GET /shadow-report`) comparing observed competitor/Heartbeat operation against Kilowert on the exact same real-world load, PV, and price profile.
+- **100 % Local Inverter Mode ("Cloud-Ausstieg" / SolarEdge SunSpec + Storage Modbus TCP):** Add a pure-Go vendor-neutral inverter driver (`internal/inverter/`) with RFC1918 LAN guard, safe hardware watchdog (`0xE00B`) write sequence and rollback, strictly dormant/Read-Only defaults (`enabled: false`) so active external controllers (such as 1KOMMA5 Heartbeat) are never disturbed, and a Steuerung UI setup and read-only live probe panel.
+
 ## 0.9.4
 
 - Add per-device Cockpit timeframe controls inside `Layout` (persisted locally per device in `localStorage` so iPhone, iPad, and desktop each keep their own ideal readability setting): choose `24 h`, `48 h`, `60 h`, or `72 h`, and switch between `Mit 12 h Historie` and `Ab jetzt` (future-only view, e.g. next 24 h on iPhone without past history).
