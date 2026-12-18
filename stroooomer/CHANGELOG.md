@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.2
+
+- Fix battery DP hold logic (`ActHold`) when AC grid charging is rightly unprofitable: pure discharge holding (covering household load from the grid during cheaper hours to preserve stored SoC for pricier peak slots) incurs zero extra conversion loss or battery wear, so it is no longer discarded by the 5-cent AC-charge gate or drowned out by per-slot penalties.
+- Respect live Home Assistant discharge lock (`binary_sensor.*_battery_no_discharge = on`) directly inside the battery optimizer and current Cockpit Entladesperre lane, and log `str_hold` in local `/data/shadow-log.jsonl`.
+- Highlight planned Hold windows (`Speicher halten (Netz deckt Last)`) in both the Ladeplaner chart/cards/legend and the Cockpit 72h Battery & Decisions panels (`Halten (Shadow)`).
+- Fix Cockpit "Als Nächstes" Hero banner when the planned heat-pump run continues uninterrupted to the end of the forecast horizon: display `"Wärmepumpe läuft geplant durch (gesamte Vorschau bis ...)"` instead of a truncated clock-only end time, and include the date whenever a multi-day block ends on a later calendar day.
+
 ## 0.9.1
 
 - Update Solvis Cockpit chart colors for crisp readability in both Light and Dark modes: `Vorlauf HK 1 (S12)` is now black (`#111827` in Light mode, `#f8fafc` in Dark mode), and `Gasbrenner (%)` uses consistent solid signal red (`#dc2626`) across bars (`0.72` opacity), right axis, and legend so bars match the legend 1:1.
