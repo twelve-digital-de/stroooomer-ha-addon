@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- **SolvisMax Stratified Buffer Capacity vs. WP Ceiling:** Separate total tank thermal capacity up to the 90 °C solarthermie cutoff (auto-calibrated against Solvis's own `StoredKWh` and `S1/S4/S9/S3` vertical layers) from the lower heat-pump temperature ceiling (~61 °C, up from 55 °C). Display true overall buffer fill % (`~49 %`, `29 / 59 kWh`) alongside remaining WP preheat headroom (`+kWh` to 61 °C) and mark the WP ceiling cleanly on the progress bar without falsely flagging the tank as 100 % full.
+- **Solvis Solarthermie Idle-Drift Filter:** Raise the active solar pump threshold on `S17` to `0.5 l/min` and cross-check collector temperature `S8` against `S6` return temperature so idle zero-drift noise (`~0.13 l/min` on cold winter mornings) is never counted as solar thermal yield.
+
 ## 0.10.0
 
 - **Dual-Path Battery Roundtrip Efficiency (PV-DC vs. Grid-AC):** Learn separate DC-PV and AC-grid-charge efficiencies from historical Home Assistant battery cycles via throughput-weighted 2-source OLS regression (`BatteryEffVersion = 2`, backwards-compatible with v1 profiles), use exact dual-path conversion losses in the battery DP optimizer, and display the live AC grid arbitrage break-even spread in the Ladeplaner UI.
