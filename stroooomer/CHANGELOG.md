@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1
+
+- Serve embedded `hub.js` static route for the new `Zentrale` tab.
+
 ## 0.11.0
 
 - **Kilowert Hauszentrale (`Zentrale` tab, shortcut `z`):** Central view combining deterministic appliance cycle learning, house maintenance alerts, and local-first device onboarding with a live action badge in the top navigation bar.
