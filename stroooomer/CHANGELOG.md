@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.3
+
+- **Shadow-Mode Challenge Report & Benchmark Fairness:**
+  - Separate End-SoC equalization (`End-SoC-Ausgleich`) out of the last calendar day row into its own footer row in the Challenge Report table alongside per-day `End-SoC (Ist / KW)` columns and a `Gesamt (bereinigt)` row, so daily cashflow and overnight carry-over are immediately transparent.
+  - Value terminal stored battery energy symmetrically for both systems (`mean_price * disEff - 0.5 * wear`) instead of over-penalizing one side with full grid replacement costs.
+  - Bridge short 1-2 slot (`<= 30 min`) add-on update/restart gaps continuously without resetting simulated SoC or triggering artificial mid-week segment penalties (while keeping exact `OfflineGapSlots` telemetry).
+  - Use the real resolved battery capacity (`resolveBatteryCapKWh`) in `/api/web/shadow-benchmark` instead of the hardcoded 10 kWh default.
+
 ## 0.11.2
 
 - **Plain-Language Battery Plan Explanations (Cockpit & Ladeplaner):** Display a concise live explanation directly below the Cockpit battery chart and Ladeplaner chart detailing why Kilowert currently chooses discharge, hold (grid supply), AC grid charging, PV charging, or standby, including target peak times, price spreads, break-even thresholds, and confirmation that decisions are based purely on future prices (not past purchase prices), plus richer per-slot hover tooltips.
