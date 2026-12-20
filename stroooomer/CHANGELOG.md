@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.2
+
+- **Plain-Language Battery Plan Explanations (Cockpit & Ladeplaner):** Display a concise live explanation directly below the Cockpit battery chart and Ladeplaner chart detailing why Kilowert currently chooses discharge, hold (grid supply), AC grid charging, PV charging, or standby, including target peak times, price spreads, break-even thresholds, and confirmation that decisions are based purely on future prices (not past purchase prices), plus richer per-slot hover tooltips.
+- **Hold Spread Hysteresis & Day-Ahead Priority:** Require a minimum hold spread hurdle (`1.5 ct/kWh` + `0.12 ct/h` standby buffer) so evening peaks are not locked for marginal next-day spreads while genuine peak-shifting holds remain intact. Damp speculative 7-day forecast prices beyond confirmed EPEX Day-Ahead slots and align the Cockpit optimizer with the rolling 32-hour Ladeplaner horizon so both views always agree.
+
 ## 0.11.1
 
 - Serve embedded `hub.js` static route for the new `Zentrale` tab.
