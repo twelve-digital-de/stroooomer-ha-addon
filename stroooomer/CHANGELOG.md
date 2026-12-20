@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.0
+
+- **Kilowert Hauszentrale (`Zentrale` tab, shortcut `z`):** Central view combining deterministic appliance cycle learning, house maintenance alerts, and local-first device onboarding with a live action badge in the top navigation bar.
+- **Kilowert lernt (Appliance Cycle Learner & 1-Click Routines):** Detects recurring washer, dryer, and dishwasher cycles from smart-plug power histories (active peak, duration, energy, idle threshold) and proposes ready-to-create Home Assistant finished notifications with YAML preview, 1-click creation + reload, and dismiss/apply persistence in `/data/hub-state.json`, alongside checks for unavailable or conflicting automations.
+- **Central Maintenance & Alert Center:** Consolidates robot vacuum wear/bin/error notices (Roborock & iRobot), deduplicated low sensor batteries (excluding phones and home BESS), humidifier water levels, and printer toner/ink alerts with 24-hour acknowledge persistence.
+- **Local-First Auto-Discovery & Guided Onboarding:** Queries Home Assistant config entries and active discovery flows over the local WebSocket API and surfaces Tier-1/2/3 setup guidance for Reolink, iRobot Roomba/Braava, Roborock, Arlo, Shelly, and hybrid heating.
+
 ## 0.10.1
 
 - **SolvisMax Stratified Buffer Capacity vs. WP Ceiling:** Separate total tank thermal capacity up to the 90 °C solarthermie cutoff (auto-calibrated against Solvis's own `StoredKWh` and `S1/S4/S9/S3` vertical layers) from the lower heat-pump temperature ceiling (~61 °C, up from 55 °C). Display true overall buffer fill % (`~49 %`, `29 / 59 kWh`) alongside remaining WP preheat headroom (`+kWh` to 61 °C) and mark the WP ceiling cleanly on the progress bar without falsely flagging the tank as 100 % full.
