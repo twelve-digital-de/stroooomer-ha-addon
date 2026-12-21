@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1
+
+- **Chart Tab Navigation in New View (`Neue Ansicht`):** Replace the native chart `<select>` dropdown on `Heute` with a direct pill tab bar (`Strompreis`, `Akku`, `Last & PV`, `Wärmepumpe`, `Solvis`, `Verbraucher`, `Alle`, etc.) supporting 1-tap switching, keyboard arrow navigation, desktop/tablet wrapping, and smooth horizontal touch scrolling on phones.
+
 ## 0.14.0
 
 - **Optional New View (`Neue Ansicht`, browser-local toggle):**
