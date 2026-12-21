@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.0
+
+- **4-Lever PV Module Optimization Engine (`GET /api/web/pv-modules`):** Combines Kilowert's self-calibrated 2-plane roof physics, 3D LiDAR / empirical horizon shading, blended tariff/feed-in value, and per-module optimizer readings to compute concrete quantified recommendations with estimated `kWh/yr` and `EUR/yr` gains:
+  - **a) Optimierer nutzen:** Quantifies roof shading losses and advises enabling/connecting SolarEdge optimizers or installing module optimizers on heavily shaded strings.
+  - **b) Modul XYZ reinigen:** Names specific soiled/underperforming modules below their roof-side peer median during unshaded sun (distinguished from LiDAR shade and faults).
+  - **c) Dachfläche um X Module erweitern:** Compares modeled annual `kWh/kWp` and shading across East vs. West roof planes plus inverter DC/AC headroom to recommend the highest-yielding expansion count.
+  - **d) X Module abbauen und woanders aufbauen:** Detects strong East/West shading asymmetry or chronically shaded modules and estimates relocation gains (or confirms both planes are balanced).
+- **Roof Comparison & Optimization Cards:** Displays East vs. West annual specific yield, shading loss, dominant shadow sector, and all 4 recommendation cards in both classic Cockpit and `Neue Ansicht` (`PV-Optimierung`).
+
 ## 0.17.0
 
 - **Mobile Push Notifications for Appliance Cycles (`Zentrale`):** Automatically discovers Home Assistant `notify.mobile_app_*` devices (iPhone, iPad, etc.), lets you select target devices and send a test alert (`POST /api/web/hub/notify-prefs`, `POST /api/web/hub/notify-test`), and offers 1-click "Fertig-Meldung" creation (`POST /api/web/hub/appliance-notify`) for washing machine, dryer, and dishwasher smart plugs while recognizing existing Home Assistant rules without creating duplicates.
