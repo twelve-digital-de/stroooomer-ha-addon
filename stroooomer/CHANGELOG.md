@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0
+
+- **Persistent 3D-Stage Subview Overlays in `Neue Ansicht`:** Keeps the 3D house stage, the 4 bottom live metric tiles (`Strompreis`, `Speicher`, `Solarstrom`, `Wärme`), and the right `Tag | Woche | Monat | Jahr` sidebar permanently visible in `Neue Ansicht`. Opening `Preise`, `Speicher`, `Zeitplan`, `Geld`, `Zentrale`, `Alle Ansichten`, `Solarstrom & Ausspeichern`, or any 72-hour chart now renders smoothly inside the 3D stage right over the zoomed and softened 3D house watermark, with a pinned header and `Zum Haus` back pill (plus `Escape` and tile toggle support).
+- **Designstudie Micro-Animations:** Adds smooth 3D house zoom and opacity morph transitions (`scale(1.34)` watermark), smooth pin and control crossfades, double-layer pulsing energy flow wires scaled to power flow, stemmed dark frosted pin tooltips with active pulse halos, staggered `Alle Ansichten` glass cards, active orange tile rings with rotating expand arrows, and full `prefers-reduced-motion` support.
+- **Clean Info Icon (`i`) Instead of Bottom Footer:** Hides the bottom footer bar in `Neue Ansicht` for an edge-to-edge single-screen layout and adds a circular `(i)` info button in the top-right header that opens the live Datenstand, SMARD/Energy-Charts CC BY 4.0 attribution, and legal links over the 3D stage.
+
 ## 0.18.1
 
 - **Fix Dark-Mode Variable Bleed in `Neue Ansicht`:** Resets all Kilowert theme CSS custom properties cleanly to the sunlit light-glass palette inside `body.kw-preview`, fixing dark boxes, dark charts, and low-contrast headings across `Zentrale`, `Preise`, `Speicher`, `Zeitplan`, and `Geld` whenever classic dark mode (`kilowert_theme = "dark"`) was saved.
