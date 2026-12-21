@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.0
+
+- **New Isometric Glass Dashboard (`Neue Ansicht`):** Replaces the optional preview with the full sunlit glass dashboard (center 3D house hero with live animated flows & pins, 4 bottom live metric cards, right Tag/Woche/Monat/Jahr sidebar with Solarertrag, Hausverbrauch, and Autarkie gauge), while keeping the classic Pro view 100 % intact via the 1-click `Pro` / `Neue Ansicht` switch.
+- **Per-Instance Private House Hero (`GET/POST/DELETE /api/web/house-hero`):** Supports custom WebP/PNG/JPEG house renders persisted locally in `/data/` (never bundled in public images), with a clean built-in isometric SVG solar house fallback.
+- **Seamless `Kilowert | Haus` 1-Click Switch:** Automatically detects an installed sibling `Haus 3D` panel via Home Assistant Core API and adds a matching top-left app switcher for zero-friction navigation between optimization and control.
+- **Bidirectional Solar & Battery Discharge (`Solarstrom -> Ausspeichern`):** Yellow solar bar shrinks cleanly down to 0 kW and switches smoothly to emerald battery discharge (`Ausspeichern`) and grid import, plus an interactive 24-hour Solar & Battery charge/discharge chart modal.
+- **15-Minute Line Chart for Daily Prices:** Switches the daily price chart in both the `Preise` tab and the new Dashboard from hourly bars to a 15-minute line chart.
+- **Visible Data-Point Dots Across All Charts:** Displays crisp info dots wherever data values exist across `Preise`, `7-Tage`, `Cockpit`, `Ladeplaner`, `Bilanz`, and the new Dashboard.
+- **Editable Monthly Base Fees (`Grundpreise`):** Persist monthly dynamic electricity, fixed-tariff comparison, gas, and metering standing charges (`/api/web/ha-base-fees`) and include them pro-rata in monthly & 12-month Bilanz totals.
+
 ## 0.15.1
 
 - Scan TCP ports 80/4000/8883 in parallel across 96 workers so all 254 addresses of a `/24` LAN complete well within the scan budget and catch newly installed high-IP Shelly smart plugs reliably.
