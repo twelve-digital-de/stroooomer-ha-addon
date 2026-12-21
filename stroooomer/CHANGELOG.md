@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.0
+
+- **Optional New View (`Neue Ansicht`, browser-local toggle):**
+  - Adds an opt-in switch to try the streamlined new Kilowert view directly on live house data (end price, PV, battery, heat pump, and grouped navigation) while keeping the classic view as the default.
+  - Stored purely per browser (`localStorage`), so switching back and forth never modifies Home Assistant layout settings or other devices.
+  - Serves cache-busted `preview.css` and `preview.js` assets.
+
 ## 0.13.2
 
 - Raise HA config-flow client timeout to 55 s and HTTP server `WriteTimeout` to 65 s so Home Assistant's ~33 s iRobot Roomba UDP broadcast discovery completes cleanly and jumps straight to the 2-second Home-button pairing step.
