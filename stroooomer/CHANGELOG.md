@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.20.0
+
+- **Battery Runtime Monitor & Vacation Check (`Zentrale -> Batterien`):** Consolidates native Home Assistant battery sensors and `Battery Notes` helpers (`Batterie`, `Batterie+`, `Batterie fast leer`, `Batterie-Typ`, `Letzter Batteriewechsel`, `Batterie ersetzt`) into one clear device card per household device while excluding house PV storage, mobile devices, and auto-docking vacuums.
+- **Persistent Local Learning Across HA Recorder Purges:** Tracks battery percentage readings and completed swap cycles locally in `/data/hub-state.json`, estimating remaining days from measured `%/day` drain slopes, learned swap averages per battery product/brand (e.g. `Eneloop Pro` vs. `Varta Alkaline`), and category baselines.
+- **Vacation Check (`Urlaubs-Check`) & Cell Shopping List:** Pick `7 / 14 / 21 / 30` or any custom number of vacation days to see exactly which devices will not survive the trip, paired with an aggregated cell list grouped by battery type (e.g. `4× AA`, `4× AAA`, `3× AA`).
+- **Radiator Thermostat Fail-Open Risk (`Durchheiz-Risiko`) & HA Sync:** Highlights radiator thermostats that open their valves when depleted, lets you record battery swaps in 1 tap (automatically triggering `Battery Notes` `button.press` in Home Assistant), and lets you tag the installed battery brand/chemistry or an optional custom day baseline directly inline.
+
 ## 0.19.0
 
 - **Persistent 3D-Stage Subview Overlays in `Neue Ansicht`:** Keeps the 3D house stage, the 4 bottom live metric tiles (`Strompreis`, `Speicher`, `Solarstrom`, `Wärme`), and the right `Tag | Woche | Monat | Jahr` sidebar permanently visible in `Neue Ansicht`. Opening `Preise`, `Speicher`, `Zeitplan`, `Geld`, `Zentrale`, `Alle Ansichten`, `Solarstrom & Ausspeichern`, or any 72-hour chart now renders smoothly inside the 3D stage right over the zoomed and softened 3D house watermark, with a pinned header and `Zum Haus` back pill (plus `Escape` and tile toggle support).
