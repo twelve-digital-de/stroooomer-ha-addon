@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.1
+
+- **Exact `Battery Notes` Deduplication & Room Labels:** Merges `Battery Notes` `*_battery_plus_low` alerts and HA collision-suffixed `*_batterie_2` sensors into their single physical device card (eliminating duplicate Wind/thermostat cards), disambiguates generic names with their room prefix (e.g. `Heizkörperthermostat 1 (Zimmer Muster)`), and formats German decimal commas in runtime explanations.
+
 ## 0.20.0
 
 - **Battery Runtime Monitor & Vacation Check (`Zentrale -> Batterien`):** Consolidates native Home Assistant battery sensors and `Battery Notes` helpers (`Batterie`, `Batterie+`, `Batterie fast leer`, `Batterie-Typ`, `Letzter Batteriewechsel`, `Batterie ersetzt`) into one clear device card per household device while excluding house PV storage, mobile devices, and auto-docking vacuums.
