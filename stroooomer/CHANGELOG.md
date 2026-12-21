@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12.0
+
+- **Kilowert lernt · Local Residual-Load Analysis (NILM, zero cloud AI):**
+  - Auto-discovers the whole-house household load sensor and all individual live sub-meter power sensors (e.g. Shelly / EcoFlow smart plugs) while strictly excluding solar forecasts, thermal gas/heating sensors, inverter/grid/battery totals, and virtual HEMS category aggregates.
+  - Computes a 7-day phase-skew-protected (`+/- 60 s`) residual power stream on a uniform 30-second grid to eliminate asynchronous timestamp ghost spikes and provide exact 100 % coverage accounting (direct sub-metered kWh, residual baseload W/kWh, and unexplained dynamic events kWh).
+  - Classifies recurring unmetered power signatures deterministically into honest physical clusters (high-power stove/oven, thermostat-cycling oven/hob, 2-stage dishwasher heating blocks, short hairdryer/toaster/microwave bursts, and medium unknown loads) with confidence levels, recent example timestamps, and smart-plug hints.
+  - Adds human-in-the-loop labeling, custom renaming, and dismiss/restore controls directly inside the `Zentrale` tab via `POST /api/web/hub/residual-label` (persisted in `/data/hub-state.json` and protected by the Ingress write guard).
+
 ## 0.11.3
 
 - **Shadow-Mode Challenge Report & Benchmark Fairness:**
