@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0
+
+- **Mobile Push Notifications for Appliance Cycles (`Zentrale`):** Automatically discovers Home Assistant `notify.mobile_app_*` devices (iPhone, iPad, etc.), lets you select target devices and send a test alert (`POST /api/web/hub/notify-prefs`, `POST /api/web/hub/notify-test`), and offers 1-click "Fertig-Meldung" creation (`POST /api/web/hub/appliance-notify`) for washing machine, dryer, and dishwasher smart plugs while recognizing existing Home Assistant rules without creating duplicates.
+- **Push-Enabled Learned Routines:** Applying learned `appliance_cycle` proposals in `Kilowert lernt` automatically includes the active mobile push targets alongside the Home Assistant persistent notification.
+- **Per-Module PV Shading & Soiling ("Verdreckung") Analysis (`GET/POST /api/web/pv-modules`):** Auto-discovers per-module SolarEdge optimizer sensors, compares every panel against same-roof peers (East/West median) alongside LiDAR shading to distinguish shade from persistent soiling or faults, and persists custom panel names and roof sides locally in `/data/pv-modules.json`.
+
 ## 0.16.0
 
 - **New Isometric Glass Dashboard (`Neue Ansicht`):** Replaces the optional preview with the full sunlit glass dashboard (center 3D house hero with live animated flows & pins, 4 bottom live metric cards, right Tag/Woche/Monat/Jahr sidebar with Solarertrag, Hausverbrauch, and Autarkie gauge), while keeping the classic Pro view 100 % intact via the 1-click `Pro` / `Neue Ansicht` switch.
