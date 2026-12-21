@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.21.1
+
+- **Exclude Virtual Home/Hub Containers from Zero-Entity Warnings & Prioritize Pairable Cards:** Filters out virtual parent/home containers (such as Netatmo `Home` / Hue `Room` containers with child devices) from zero-entity diagnostics so only genuine affected devices like Tuya `Fingerbot Touch` and `Water sensor` are flagged, and sorts directly pairable onboarding cards (like `"Shelly per IP verbinden"`) ahead of non-pairable recommendations.
+
 ## 0.21.0
 
 - **Tuya / Local Tuya Integration & Zero-Entity Device Diagnostics (`Zentrale -> Geräte`):** Surfaces `Tuya`, `Local Tuya`, `Tuya Local`, `Xtended Tuya`, and `VeSync` in the Hauszentrale device inventory, warns about duplicate Tuya accounts, and inspects the Home Assistant device & entity registries over WebSocket to surface physical devices that currently expose `0` entities (such as Tuya `Fingerbot Touch` or `Water sensor`) with clear Local Tuya / Xtended Tuya recovery instructions.
