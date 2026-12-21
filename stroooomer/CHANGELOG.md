@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.1
+
+- **Fix Dark-Mode Variable Bleed in `Neue Ansicht`:** Resets all Kilowert theme CSS custom properties cleanly to the sunlit light-glass palette inside `body.kw-preview`, fixing dark boxes, dark charts, and low-contrast headings across `Zentrale`, `Preise`, `Speicher`, `Zeitplan`, and `Geld` whenever classic dark mode (`kilowert_theme = "dark"`) was saved.
+- **Clarify Remote Mobile Push & Polish Notification Rows (`Zentrale`):** Adds a clear note explaining that Home Assistant `mobile_app` push notifications work worldwide over cellular/remote WiFi (via Apple/Google push), replaces the missing `.btn-secondary` class with `.btn-ghost`, and aligns status pill and action button cleanly inline.
+- **Polish 15-Minute Price Chart Labels:** Adds a subtle background halo to `Now`, `Min`, and `Max` labels on the 15-minute price line chart so labels never collide with the curve.
+
 ## 0.18.0
 
 - **4-Lever PV Module Optimization Engine (`GET /api/web/pv-modules`):** Combines Kilowert's self-calibrated 2-plane roof physics, 3D LiDAR / empirical horizon shading, blended tariff/feed-in value, and per-module optimizer readings to compute concrete quantified recommendations with estimated `kWh/yr` and `EUR/yr` gains:
