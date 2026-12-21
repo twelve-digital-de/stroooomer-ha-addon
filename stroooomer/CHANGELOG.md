@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0
+
+- **Tuya / Local Tuya Integration & Zero-Entity Device Diagnostics (`Zentrale -> Geräte`):** Surfaces `Tuya`, `Local Tuya`, `Tuya Local`, `Xtended Tuya`, and `VeSync` in the Hauszentrale device inventory, warns about duplicate Tuya accounts, and inspects the Home Assistant device & entity registries over WebSocket to surface physical devices that currently expose `0` entities (such as Tuya `Fingerbot Touch` or `Water sensor`) with clear Local Tuya / Xtended Tuya recovery instructions.
+- **More Resilient Shelly LAN Scanner & Direct Manual IP Pairing:** Increases the local LAN dial timeout (`500 ms`, `6.5 s` budget) to better reach Shelly smart plugs behind appliances or WiFi repeaters, and always provides a direct `"Shelly per IP verbinden"` card in `Auto-Discovery & Direkt-Koppeln` so new plugs (e.g. a dishwasher plug) can be paired in seconds via their local IP without leaving Kilowert.
+
 ## 0.20.1
 
 - **Exact `Battery Notes` Deduplication & Room Labels:** Merges `Battery Notes` `*_battery_plus_low` alerts and HA collision-suffixed `*_batterie_2` sensors into their single physical device card (eliminating duplicate Wind/thermostat cards), disambiguates generic names with their room prefix (e.g. `Heizkörperthermostat 1 (Zimmer Muster)`), and formats German decimal commas in runtime explanations.
