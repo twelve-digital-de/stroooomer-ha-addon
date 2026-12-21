@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.13.0
+
+- **In-Kilowert Guided Pairing (Home Assistant runs in the background):**
+  - Pair local devices directly inside the `Zentrale` tab via Home Assistant Config Entry Flows (`POST /api/web/hub/pair/{start,step,abort}`, protected by the Ingress write guard) without switching into Home Assistant Settings.
+  - **iRobot Roomba / Braava 1-Click Flow:** Automatically selects the LAN-discovered Roomba and jumps straight to the 2-second Home-button pairing step.
+  - **Samsung SyncThru Printers (e.g. CLX-3180), Reolink LAN Cameras & FRITZ!Box:** Surfaces paused/ignored entries (`source == "ignore"`) cleanly, safely removes the ignore marker on connect, and pre-fills discovered IPs/URLs.
+- **Bounded Local LAN Device Scanner:**
+  - Automatically derives local private RFC1918 subnets (excluding Docker/Supervisor bridges) and identifies Samsung SyncThru printers (HTTP), OSRAM Lightify local gateways (TCP port 4000, including Philips Hue Bridge migration guidance), iRobot Roomba/Braava (MQTTS TLS cert), and Reolink LAN cameras.
+- **UI Polish:** Compact inline action buttons on the Restlast-Analyse custom label rows and Hub device cards.
+
 ## 0.12.0
 
 - **Kilowert lernt · Local Residual-Load Analysis (NILM, zero cloud AI):**
