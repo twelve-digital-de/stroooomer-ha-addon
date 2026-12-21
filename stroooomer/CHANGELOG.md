@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.1
+
+- Raise HTTP server `WriteTimeout` from 10 s to 45 s so slower Home Assistant discovery flows (such as iRobot Roomba UDP broadcast discovery) complete cleanly without hitting an Ingress 502 timeout.
+- Fast-check TCP port 8883 before granting Roomba's embedded TLS handshake 1.5 s in the local LAN scanner.
+
 ## 0.13.0
 
 - **In-Kilowert Guided Pairing (Home Assistant runs in the background):**
