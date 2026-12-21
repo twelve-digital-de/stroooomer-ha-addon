@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0
+
+- **Unpaired Shelly Plug LAN Auto-Discovery:** Local LAN scanner detects brand-new Gen1/Gen2/Gen3 Shelly smart plugs (e.g. a newly installed dishwasher plug) via HTTP `/rpc/Shelly.GetDeviceInfo` & `/shelly`, filters out already-connected HA Shellys by device ID/MAC, and offers 1-click pairing directly inside `Zentrale`.
+- **Persistent LAN IP Cache:** Remembers discovered LAN device IPs in `/data/hub-state.json` (14-day retention) so sleeping network printers always keep their pre-filled URL ready for 1-click pairing.
+- **FRITZ!Box Password-Only Login & iRobot Pairing Guidance:** Makes FRITZ!Box username optional (empty default instead of `admin`) for password-only routers, and shows the iRobot Home-button WiFi-symbol instruction immediately while discovery runs (no dock required).
+- **In-App Device Renaming (`POST /api/web/hub/device-rename`):** Rename connected devices directly inside Kilowert via Home Assistant's local WebSocket `config_entries/update` API (Ingress write-guarded).
+
 ## 0.14.1
 
 - **Chart Tab Navigation in New View (`Neue Ansicht`):** Replace the native chart `<select>` dropdown on `Heute` with a direct pill tab bar (`Strompreis`, `Akku`, `Last & PV`, `Wärmepumpe`, `Solvis`, `Verbraucher`, `Alle`, etc.) supporting 1-tap switching, keyboard arrow navigation, desktop/tablet wrapping, and smooth horizontal touch scrolling on phones.
