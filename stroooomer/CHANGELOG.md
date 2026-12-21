@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.2
+
+- Raise HA config-flow client timeout to 55 s and HTTP server `WriteTimeout` to 65 s so Home Assistant's ~33 s iRobot Roomba UDP broadcast discovery completes cleanly and jumps straight to the 2-second Home-button pairing step.
+- Show an explicit ~30 s progress hint in the `Zentrale` pairing box while iRobot discovery runs.
+
 ## 0.13.1
 
 - Raise HTTP server `WriteTimeout` from 10 s to 45 s so slower Home Assistant discovery flows (such as iRobot Roomba UDP broadcast discovery) complete cleanly without hitting an Ingress 502 timeout.
