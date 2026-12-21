@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1
+
+- Scan TCP ports 80/4000/8883 in parallel across 96 workers so all 254 addresses of a `/24` LAN complete well within the scan budget and catch newly installed high-IP Shelly smart plugs reliably.
+- Fix offline Shelly entries displaying an unrelated Shelly's LAN IP.
+
 ## 0.15.0
 
 - **Unpaired Shelly Plug LAN Auto-Discovery:** Local LAN scanner detects brand-new Gen1/Gen2/Gen3 Shelly smart plugs (e.g. a newly installed dishwasher plug) via HTTP `/rpc/Shelly.GetDeviceInfo` & `/shelly`, filters out already-connected HA Shellys by device ID/MAC, and offers 1-click pairing directly inside `Zentrale`.
