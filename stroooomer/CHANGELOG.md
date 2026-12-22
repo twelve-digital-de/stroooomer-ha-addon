@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.22.2
+
+- **Done (with 24h Auto-Return Check), Due-Date Snooze & Permanent Ignore on Every Todo (`Zentrale -> Vorausschau`):**
+  - Adds direct **`Erledigt (Gewechselt)`** support on battery todos (including Netatmo thermostats/sensors), recording the learned battery cycle, syncing Home Assistant `Battery Notes` (`button.press`), and placing a 24-hour grace check so any item still reporting low after 24 hours automatically returns.
+  - Adds an inline **`Später erinnern`** picker on every todo card with 1-click presets (`24 h`, `1 Woche`, `4 Wochen`, `8 Wochen`, `Frühling (01.04.)`), a custom due-date picker (`<input type="date">`), and **`Dauerhaft ignorieren`**. Snoozed and ignored items are excluded from active counts and opt-in pushes until their reminder date arrives.
+  - Groups all snoozed, ignored, and 24h-grace items cleanly in a collapsed **`Zurückgestellt & Ignoriert (N)`** section at the bottom with 1-click **`Wieder aktivieren`**.
+  - Refines battery urgency classification so sensors with `> 15 %` and `> 1` day remaining (such as `30 %` / `4.5 d`) appear in their accurate time bucket instead of `Jetzt fällig`.
+
 ## 0.22.1
 
 - **Fix Inverted Battery Flow Direction, Disconnected Wire Endpoints & Missing PV-to-House Branch in `Neue Ansicht`:** Replaces reverse-flag wire animations with canonical `Source -> Target` polylines anchored directly to the exact `PV`, `Speicher`, `Haus`, and `Netz` pin centers, adds unmistakable directional midpoint chevron arrowheads on every active flow, adds the direct `PV -> Haus` branch, unifies the `15 W` deadband across pins/rows/wires, and displays live `kW` directly on the active `Speicher` pin.
