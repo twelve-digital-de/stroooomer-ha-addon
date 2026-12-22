@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0
+
+- **Toggleable Predictive Todos & Custom Signal Patterns (`Zentrale -> Vorausschau`):** Automatically tracks humidifiers/evaporators with mist-level weighted runtime learning (`wassertank_angehoben -> wasserstand_niedrig`), printer toner/ink cartridges (with automatic slot disambiguation), soil moisture and rainwater cistern sensors, plus upcoming battery replacements in one unified timeline grouped by `Jetzt / < 6 h`, `24 h`, `72 h`, `7 Tage`, and `30 Tage`. Includes an inline **"+ Eigenes Signal anlernen"** pattern builder (templates for plants, tanks, cisterns, consumables, and intervals), 1-click cycle reset, per-signal pause toggles, persistent local learning in `/data/hub-state.json`, and opt-in push notifications.
+- **Toggleable Presence, Daytime Arrival Routines & Opt-In "Abgemeldet"-Wächter (`Zentrale -> Anwesenheit`):** Tracks Home Assistant `device_tracker.*` (GPS & FRITZ!Box router WLAN) and `person.*` entities with smart role tagging (`Bewohner`, `Putzhilfe / Nachbar`, `Gast`, `Ignorieren`; tablets/infrastructure auto-ignored so they never block away detection), recurring visitor pattern learning (suggests marking frequent weekday guests as trusted), and 1-click Home Assistant arrival/away automations (sunset light on arrival, all-away notice, trusted-visitor notice). Includes an explicitly opt-in (default OFF) **"Abgemeldet-Wächter"** combining unknown WLAN logins, unexpected light/switch activity, unexplained residual power spikes, and cameras/motion/door sensors (automatically paused when a trusted visitor is home) plus a transparent FRITZ!Box coverage check.
+- **Module Switches (`POST /api/web/hub/toggles`):** Every module (`Vorausschau`, `Todo-Push`, `Anwesenheit`, `Abgemeldet-Wächter`, `Alarm-Push`) can be turned ON or OFF independently at any time.
+
 ## 0.21.1
 
 - **Exclude Virtual Home/Hub Containers from Zero-Entity Warnings & Prioritize Pairable Cards:** Filters out virtual parent/home containers (such as Netatmo `Home` / Hue `Room` containers with child devices) from zero-entity diagnostics so only genuine affected devices like Tuya `Fingerbot Touch` and `Water sensor` are flagged, and sorts directly pairable onboarding cards (like `"Shelly per IP verbinden"`) ahead of non-pairable recommendations.
