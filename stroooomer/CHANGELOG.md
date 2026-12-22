@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.23.0
+
+- **Local Long-Term Insights (`Zentrale -> Verbrauch`):** Kilowert now records quarter-hour readings in the background and keeps them on the device (`/data`), independent of the Home Assistant recorder retention. No cloud, no extra configuration.
+  - **Base load:** Shows what runs around the clock, its yearly cost and lasting increases. Heat pump consumption is excluded.
+  - **PV watch:** Compares the measured yield with the weather-adjusted expectation, and reports a weak string, an outage or a sensor without data. Snow days are excluded.
+  - **Forecast quality:** Shows how far the PV and consumption forecasts were off, compared with simply assuming "tomorrow like today".
+- **Heat pump COP with cellar air:** New option `Auto (Kellerluft)` for heat pumps that draw their air from the cellar. Existing settings stay unchanged.
+- **Appliance savings** use the actual prices of your runs instead of a flat 11 ct/kWh difference.
+- **Balance** shows feed-in energy and revenue when Home Assistant has an export counter.
+- **Battery health (SoH)** appears in the inverter test when the inverter reports it.
+- **Fix:** Saving and testing the inverter settings always failed with HTTP 403.
+
 ## 0.22.5
 
 - **Full Home Assistant Config-Flow Error Translations & Placeholder Details for In-App Pairing (e.g. Reolink `password_incompatible`):**
