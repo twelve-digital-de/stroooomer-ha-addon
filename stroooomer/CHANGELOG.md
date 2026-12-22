@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.2
+
+- **Fix: learned heat pump power** also works when further switches without a power sensor follow the release, for example a fan. The cockpit shows the learned value.
+- **Fix: yearly cost of the base load** was too high for homes with solar and battery. An hour now only counts as bought to the extent that power really came from the grid.
+- Better choice of the winter garden temperature sensor when several exist.
+
 ## 0.23.1
 
 - **More accurate consumption forecast:** Kilowert now learns how much power the heat pumps really draw while they are released, instead of assuming half of their rated power. Battery plan and cockpit use the learned value. The switching rules of the heat pumps do not change.
