@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.24.0
+
+- **Global search (`Suche` in top bar, `/` or `Cmd/Ctrl+K`, New View & Pro View):** Instantly search across PV roof planes (pitch/azimuth), settings & parameters (battery capacity, tariff, COP, base fees, push), presence routines & devices, batteries & forecast todos, integrations, and live Home Assistant sensors/entities. Matching items display live values directly in the list and jump straight to the relevant editor or readout.
+- **LiDAR roof geometry & symmetric gable coupling for PV calibration:** PV self-calibration now uses detected 1m LiDAR roof planes (median roof pitch and azimuth, avoiding ridge/eaves bias) and enforces symmetric gable coupling (`WestAz = EastAz + 180 deg`, matching pitch) so morning/afternoon shading cannot distort roof angles.
+- **Optional editable PV roof orientation & pitch (`PV-Modul-Optimierung`):** Roof azimuth and tilt now display their source (`NRW-LiDAR 3D`, `Symmetrisch gelernt`, or `Manuell`) and can optionally be edited (symmetric gable or independent East/West slopes) with one-click recalibration and automatic reset.
+
 ## 0.23.3
 
 - **Fix: stable automatic battery capacity estimation:** Estimates usable battery capacity strictly from contiguous single-direction charge or discharge segments (`>= 18 %` SoC swing, `>= 1.5 kWh`, efficiency-corrected median) instead of dividing net energy by small net SoC deltas across mixed charge/discharge windows. Prevents inflated capacity readings (e.g. 2x-2.5x) from triggering premature heat-pump releases via battery reach.
