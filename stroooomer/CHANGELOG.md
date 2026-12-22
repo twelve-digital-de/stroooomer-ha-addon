@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.1
+
+- **Fix Inverted Battery Flow Direction, Disconnected Wire Endpoints & Missing PV-to-House Branch in `Neue Ansicht`:** Replaces reverse-flag wire animations with canonical `Source -> Target` polylines anchored directly to the exact `PV`, `Speicher`, `Haus`, and `Netz` pin centers, adds unmistakable directional midpoint chevron arrowheads on every active flow, adds the direct `PV -> Haus` branch, unifies the `15 W` deadband across pins/rows/wires, and displays live `kW` directly on the active `Speicher` pin.
+- **Today's Battery Grid vs. PV Charge Breakdown (`Speicher` Tile & `GET /api/web/cockpit`):** Splits today's battery charging energy into Grid AC charge vs. PV charge (`Heute +X,X (Netz/PV) · -Y,Y kWh`) so daily grid import vs. house load balances transparently, and fixes simultaneous PV + Grid battery charging display in `Solarstrom`.
+- **Compact Signal-Builder Button (`Zentrale -> Vorausschau`):** Keeps `+ Eigenes Signal anlernen` compact inline next to the time-horizon filter pills.
+
 ## 0.22.0
 
 - **Toggleable Predictive Todos & Custom Signal Patterns (`Zentrale -> Vorausschau`):** Automatically tracks humidifiers/evaporators with mist-level weighted runtime learning (`wassertank_angehoben -> wasserstand_niedrig`), printer toner/ink cartridges (with automatic slot disambiguation), soil moisture and rainwater cistern sensors, plus upcoming battery replacements in one unified timeline grouped by `Jetzt / < 6 h`, `24 h`, `72 h`, `7 Tage`, and `30 Tage`. Includes an inline **"+ Eigenes Signal anlernen"** pattern builder (templates for plants, tanks, cisterns, consumables, and intervals), 1-click cycle reset, per-signal pause toggles, persistent local learning in `/data/hub-state.json`, and opt-in push notifications.
