@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.3
+
+- **View, Edit, Pause, Test & Delete Presence Routines Directly Inside Kilowert (`Zentrale -> Anwesenheit`):**
+  - Reads the live Home Assistant automation configuration (`GET /api/config/automation/config/<id>`) for active presence routines and displays exact trigger, time-of-day condition, target light/action, active/paused status, and last-triggered timestamp directly on the card.
+  - Adds direct inline editing (`Ändern`) to switch the target light, choose between **`Nach Sonnenuntergang`**, custom **`Zeitfenster (von-bis)`** (`HH:MM`), or **`Immer bei Ankunft`**, and customize the away delay (`1..30 min`).
+  - Adds 1-click **`Pausieren` / `Aktivieren`** (`automation.turn_off` / `turn_on`), **`Testen`** (`automation.trigger`), and 2-tap **`Löschen`** (`DELETE /api/config/automation/config/<id>` + reload) so users never need to leave Kilowert to manage arrival/departure automations.
+
 ## 0.22.2
 
 - **Done (with 24h Auto-Return Check), Due-Date Snooze & Permanent Ignore on Every Todo (`Zentrale -> Vorausschau`):**
