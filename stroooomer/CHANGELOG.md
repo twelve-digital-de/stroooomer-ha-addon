@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.23.3
+
+- **Fix: stable automatic battery capacity estimation:** Estimates usable battery capacity strictly from contiguous single-direction charge or discharge segments (`>= 18 %` SoC swing, `>= 1.5 kWh`, efficiency-corrected median) instead of dividing net energy by small net SoC deltas across mixed charge/discharge windows. Prevents inflated capacity readings (e.g. 2x-2.5x) from triggering premature heat-pump releases via battery reach.
+- **Fix: harden arrival routines against GPS zone drift & brief reconnects:** Arrival routines (`Zentrale -> Anwesenheit`) now strictly trigger on `from: "not_home"` to `to: "home"` and require at least 3 minutes of prior absence, preventing false triggers from overlapping Home Assistant zones, `unavailable -> home` reconnects, or brief GPS jitter.
+- **Fix: delayed cost counter sorting & sensor matching:** Sorts hourly records before spreading delayed cost counter steps and ignores apparent/feels-like temperature sensors when selecting winter garden air temperature.
+
 ## 0.23.2
 
 - **Fix: learned heat pump power** also works when further switches without a power sensor follow the release, for example a fan. The cockpit shows the learned value.
