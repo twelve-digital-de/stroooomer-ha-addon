@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.4
+
+- **Support Smart Plugs (`switch.*`) & Home Assistant `device_id` Targets in Presence Routines:** Allows selecting both lights (`light.*`) and non-appliance smart lamp plugs (`switch.*`, e.g. LIVISI Zwischenstecker) directly in `Zentrale -> Anwesenheit`, and resolves HA automations targeting a `device_id` via the device/entity registry so the exact device name and preselected target appear directly on the routine card.
+
 ## 0.22.3
 
 - **View, Edit, Pause, Test & Delete Presence Routines Directly Inside Kilowert (`Zentrale -> Anwesenheit`):**
