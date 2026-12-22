@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.23.1
+
+- **More accurate consumption forecast:** Kilowert now learns how much power the heat pumps really draw while they are released, instead of assuming half of their rated power. Battery plan and cockpit use the learned value. The switching rules of the heat pumps do not change.
+- **Forecast quality:** once the learned value is in use, consumption is judged from scratch. The first result appears after five days.
+- **Realistic yearly cost of the base load:** the estimate now covers the whole year including summer months on solar power, and uses the measured grid cost where no price sensor data exists. The card shows how many months it is based on; an amount appears from three known months.
+- **New COP option `Auto (Keller + Wintergarten)`** for heat pumps that draw air from both rooms. It appears when a temperature sensor in the winter garden exists. Existing settings stay as they are.
+
 ## 0.23.0
 
 - **Local Long-Term Insights (`Zentrale -> Verbrauch`):** Kilowert now records quarter-hour readings in the background and keeps them on the device (`/data`), independent of the Home Assistant recorder retention. No cloud, no extra configuration.
