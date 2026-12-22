@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.5
+
+- **Full Home Assistant Config-Flow Error Translations & Placeholder Details for In-App Pairing (e.g. Reolink `password_incompatible`):**
+  - Fetches and caches Home Assistant's official German config-flow translations (`frontend/get_translations`) per integration and substitutes all `description_placeholders` (such as Reolink's exact allowed `{special_chars}` list, `{username}`/`{userlevel}` for `not_admin`, firmware versions for `update_needed`, and `{error}` details) instead of showing raw error codes.
+  - Adds rich German fallback messages for Reolink (`password_incompatible`, `not_admin`, `account_device`, `update_needed`, `api_error`) and a proactive hint in the Reolink pairing step about local credentials and Reolink's special-character restriction (such as `&`).
+  - Highlights offending form inputs in red (`.is-invalid`), preserves non-password inputs across validation retries, and stops trimming leading/trailing spaces from password fields.
+
 ## 0.22.4
 
 - **Support Smart Plugs (`switch.*`) & Home Assistant `device_id` Targets in Presence Routines:** Allows selecting both lights (`light.*`) and non-appliance smart lamp plugs (`switch.*`, e.g. LIVISI Zwischenstecker) directly in `Zentrale -> Anwesenheit`, and resolves HA automations targeting a `device_id` via the device/entity registry so the exact device name and preselected target appear directly on the routine card.
