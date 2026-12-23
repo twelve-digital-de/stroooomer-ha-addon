@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.1
+
+- **Fix: repair cockpit WP chart rendering (`cockpit.js`):** Fixed a variable name typo (`data.live` -> `d.live`) inside `renderWPChart(d)` introduced in `v0.26.0` that threw inside `renderAll()`, causing the catch handler to clear the New View header status (`Markt · --:--`), weather subtitle (`Live-Daten werden geladen ...`), and right sidebar (`Solarertrag`, `Hausverbrauch`, `Autarkie`). Also logs caught cockpit render errors via `console.error`.
+
 ## 0.27.0
 
 - **Hosted Kilowert AI Rule Assistant (Abo / Pilot mode, no BYOK required):** `Zentrale -> Regeln -> KI-Assistent` now defaults to the hosted Kilowert Cloud AI service (`POST /api/v1/rule-draft`) authenticated with a per-customer Pilot/Subscription credential (`Kunden-ID` + write-only `0600` `Zugangs-Code`), keeping provider keys strictly server-side with per-customer daily rate limits and local defense-in-depth entity allowlist validation. Local Ollama and custom OpenAI-compatible endpoints remain available under *Erweitert*.
