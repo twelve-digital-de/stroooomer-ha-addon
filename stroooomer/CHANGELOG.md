@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0
+
+- **Hosted Kilowert AI Rule Assistant (Abo / Pilot mode, no BYOK required):** `Zentrale -> Regeln -> KI-Assistent` now defaults to the hosted Kilowert Cloud AI service (`POST /api/v1/rule-draft`) authenticated with a per-customer Pilot/Subscription credential (`Kunden-ID` + write-only `0600` `Zugangs-Code`), keeping provider keys strictly server-side with per-customer daily rate limits and local defense-in-depth entity allowlist validation. Local Ollama and custom OpenAI-compatible endpoints remain available under *Erweitert*.
+
 ## 0.26.1
 
 - **Fix: register `/rules.js` asset route & enforce strict domain filtering in offline rule parser:** Serves `rules.js` cleanly over Ingress so `Zentrale -> Regeln` renders immediately, and ensures `climate_heating` triggers only match real `climate.*` thermostats (prompting dropdown selection instead of mis-binding switches whose name contains "Heizkörper").
