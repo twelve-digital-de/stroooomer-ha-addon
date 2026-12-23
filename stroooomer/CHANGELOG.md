@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.1
+
+- **Fix: populate all 16 German VNB § 14a presets cleanly in the dropdown (`bilanz.js`):** Fixed a formatter typo (`fmtNum` -> `fmt`) that prevented the VNB selector in `Steuerung -> Netzzeiten` and `Bilanz -> Tarife` from displaying all 16 German grid operators and selecting the PLZ lookup result.
+
 ## 0.25.0
 
 - **Automatic PV module roof-side sync with Haus 3D & in-app Ost/West switcher (`PV-Modul-Optimierung`):** Kilowert now reads redacted PV optimizer bindings (`sensor.haus_3d_pv_modules`) published by Haus 3D via Home Assistant Core, automatically placing every mapped optimizer on its exact East/West roof plane with its 3D label, caching bindings across restarts, flagging duplicate sensor assignments, filtering unbound 0 W phantom entities, and adding one-click `-> Ost` / `-> West` buttons directly on every module row.
