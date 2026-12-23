@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.4
+
+- **Natural-language "Neue Szene & Wenn-Dann-Regel" UX, Speech Input & Haus 3D Handoff (`rules.js`, `index.html`, `search.js`):** Reframed `Zentrale -> Regeln` directly around *"Bitte erzähle uns, was du unter welchen Bedingungen steuern möchtest"* with a multiline input, quick examples, browser Web Speech dictation (`de-DE`), and automatic same-origin handoff from Haus 3D `Neue Szene / Regel` (`localStorage.kilowert_rule_handoff` / `?prompt=...`) that opens `Zentrale -> Regeln` and immediately drafts the rule via Kilowert KI.
+
 ## 0.27.3
 
 - **Two-phase appliance "Done" notifications (`learner.go`, `ha_homehub.go`):** Upgraded Kilowert's generated `kilowert_fertig_*` Home Assistant automations (both 1-click plug notifications and learned cycle proposals) to a two-phase `wait_for_trigger` flow: phase 1 requires a genuine active cycle (`> max(25 W, 3x idle)` for 3 minutes) before phase 2 waits for idle power (`< belowW` for `forMin` minutes, 8 h timeout). Prevents false "done" push alerts during delay-timer standby or brief power-on spikes when pre-cycle standby matches post-cycle standby.
