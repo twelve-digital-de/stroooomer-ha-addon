@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.25.0
+
+- **Automatic PV module roof-side sync with Haus 3D & in-app Ost/West switcher (`PV-Modul-Optimierung`):** Kilowert now reads redacted PV optimizer bindings (`sensor.haus_3d_pv_modules`) published by Haus 3D via Home Assistant Core, automatically placing every mapped optimizer on its exact East/West roof plane with its 3D label, caching bindings across restarts, flagging duplicate sensor assignments, filtering unbound 0 W phantom entities, and adding one-click `-> Ost` / `-> West` buttons directly on every module row.
+- **Germany-wide PLZ to § 14a EnWG VNB lookup (`Steuerung -> Netzzeiten` & `Bilanz -> Tarife`):** Expanded built-in § 14a Module 1 + Module 3 presets from 4 to 16 major German grid operators (Westnetz, Bayernwerk, Netze BW, E.DIS, SH Netz, Avacon, EWE NETZ, Stromnetz Berlin, Stromnetz Hamburg, Syna, MITNETZ, SachsenNetze, TEN, RheinNetz, N-ERGIE, LEW) and added a 5-digit postal-code finder (`GET /api/web/enwg14a-plz`) that auto-selects the matching regional VNB profile.
+- **Official DWD weather warnings (`GET /api/web/dwd-alerts`, `Zentrale -> Hinweise`, New View & Global Search):** Fetches active German Weather Service (DWD) alerts via the free Bright Sky Open Data API (no API key, rounded coordinates) with actionable house tips (retract awnings on storm/wind, check roof windows on hail/heavy rain, frost/snow hints for heat pumps and PV), surfaced directly in `Zentrale -> Hinweise`, as a clickable live pill in `Energie heute`, and via Global Search.
+- **Clearer PV expansion recommendation (`c) Erweitern`):** Explicitly clarifies that `+N Module` is an irradiance/inverter guideline for the higher-yielding orientation and advises checking available physical roof, garage, or carport space on site.
+
 ## 0.24.0
 
 - **Global search (`Suche` in top bar, `/` or `Cmd/Ctrl+K`, New View & Pro View):** Instantly search across PV roof planes (pitch/azimuth), settings & parameters (battery capacity, tariff, COP, base fees, push), presence routines & devices, batteries & forecast todos, integrations, and live Home Assistant sensors/entities. Matching items display live values directly in the list and jump straight to the relevant editor or readout.
