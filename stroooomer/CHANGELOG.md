@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.26.1
+
+- **Fix: register `/rules.js` asset route & enforce strict domain filtering in offline rule parser:** Serves `rules.js` cleanly over Ingress so `Zentrale -> Regeln` renders immediately, and ensures `climate_heating` triggers only match real `climate.*` thermostats (prompting dropdown selection instead of mis-binding switches whose name contains "Heizkörper").
+
 ## 0.26.0
 
 - **Separate Heat-Pump Plan vs. Actual Status (`WP Plan` vs. `Ist`):** Kilowert now tracks and displays planned heat-pump release (`wp_plan_active`) separately from actual live switch/power state (`wp_actual_active`) across the Hero Banner, Cockpit live pills, WP chart badge, and New View `Wärme` tile. Automatically detects when the Home Assistant heat-pump switching automation is paused (`wp_automation_paused`) and highlights any Plan/Actual mismatch in amber.
