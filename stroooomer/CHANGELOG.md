@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0
+
+- **Separate Heat-Pump Plan vs. Actual Status (`WP Plan` vs. `Ist`):** Kilowert now tracks and displays planned heat-pump release (`wp_plan_active`) separately from actual live switch/power state (`wp_actual_active`) across the Hero Banner, Cockpit live pills, WP chart badge, and New View `Wärme` tile. Automatically detects when the Home Assistant heat-pump switching automation is paused (`wp_automation_paused`) and highlights any Plan/Actual mismatch in amber.
+- **Custom Wenn-Dann Rule Builder (`Zentrale -> Regeln`):** Create, edit, pause, test, and delete simple event-driven rules as native Home Assistant automations (`mode: restart`) using a clean 4-part form (`WENN`, optional `UND`, `DANN`, optional `DANACH` auto-revert delay such as turning a radiator fan off 10 minutes after `hvac_action: heating` ends). Safety-critical energy, heating, cooling, and network devices remain strictly protected from target selection.
+- **Natural-Language Rule Draft Assistant (Offline Parser + Optional 12D Bifrost / Ollama AI Connector):** Describe a rule in a single German sentence to prefill all 4 form fields for review before saving. Works 100 % locally offline by default and optionally connects to any OpenAI-compatible endpoint (including 12D Bifrost via `x-bf-vk` / Bearer or local Ollama) with write-only `0600` key storage in `/data/ha-ai-config.json` and strict allowlist validation.
+
 ## 0.25.1
 
 - **Fix: populate all 16 German VNB § 14a presets cleanly in the dropdown (`bilanz.js`):** Fixed a formatter typo (`fmtNum` -> `fmt`) that prevented the VNB selector in `Steuerung -> Netzzeiten` and `Bilanz -> Tarife` from displaying all 16 German grid operators and selecting the PLZ lookup result.
