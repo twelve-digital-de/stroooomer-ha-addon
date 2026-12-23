@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.2
+
+- **Fix: remove dark-theme text bleed on New View DWD pill and WP mismatch label (`preview.css`):** Removed `html[data-theme="dark"]` overrides for `.kw-d-dwd-pill` and `.kw-d-wp-mismatch` so both badges always keep high-contrast dark typography on the light frosted New View surface even when Home Assistant or the browser runs in Dark Mode.
+
 ## 0.27.1
 
 - **Fix: repair cockpit WP chart rendering (`cockpit.js`):** Fixed a variable name typo (`data.live` -> `d.live`) inside `renderWPChart(d)` introduced in `v0.26.0` that threw inside `renderAll()`, causing the catch handler to clear the New View header status (`Markt · --:--`), weather subtitle (`Live-Daten werden geladen ...`), and right sidebar (`Solarertrag`, `Hausverbrauch`, `Autarkie`). Also logs caught cockpit render errors via `console.error`.
