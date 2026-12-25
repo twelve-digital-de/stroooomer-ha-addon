@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.27.5
+
+- **The charging planner keeps your saved settings (`app.js`):** Opening the planner no longer overwrites the settings saved in the add-on with default values. Only plans you submit yourself are saved. If the saved settings arrive late, the plan is calculated again with them.
+- **Clearer planner errors (`app.js`):** After an error, the previous plan is no longer shown next to the message.
+- **New website address:** Links to the imprint, the privacy policy and the website now point to `kilowert.twelve-digital.de`.
+
 ## 0.27.4
 
 - **Natural-language "Neue Szene & Wenn-Dann-Regel" UX, Speech Input & Haus 3D Handoff (`rules.js`, `index.html`, `search.js`):** Reframed `Zentrale -> Regeln` directly around *"Bitte erzähle uns, was du unter welchen Bedingungen steuern möchtest"* with a multiline input, quick examples, browser Web Speech dictation (`de-DE`), and automatic same-origin handoff from Haus 3D `Neue Szene / Regel` (`localStorage.kilowert_rule_handoff` / `?prompt=...`) that opens `Zentrale -> Regeln` and immediately drafts the rule via Kilowert KI.
