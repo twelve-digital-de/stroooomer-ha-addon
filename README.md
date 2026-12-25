@@ -23,4 +23,4 @@ Lokales Home Assistant Add-on fuer **stroooomer**: DE-LU EPEX Day-Ahead-Boersens
 ## Lizenz
 
 MIT License (c) 2026 Twelve Digital GmbH. Siehe [LICENSE](LICENSE).
-Preisdaten: Bundesnetzagentur / SMARD.de ueber Energy-Charts (CC BY 4.0).
+Preisdaten: Bundesnetzagentur / SMARD.de ueber Energy-Charts, bei einem Ausfall direkt von SMARD.de (CC BY 4.0).

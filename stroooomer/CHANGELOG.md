@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.6
+
+- **Second price source (`smard.go`):** When Energy-Charts is down, Kilowert now loads the same DE-LU prices directly from SMARD (Bundesnetzagentur). This covers the current prices, the 7-day forecast and the yearly prices of the roof calculator. Energy-Charts has been unavailable since 24 December 2026.
+- **Forecast after a restart:** The 7-day forecast no longer goes missing when the add-on restarts during an Energy-Charts outage.
+
 ## 0.27.5
 
 - **The charging planner keeps your saved settings (`app.js`):** Opening the planner no longer overwrites the settings saved in the add-on with default values. Only plans you submit yourself are saved. If the saved settings arrive late, the plan is calculated again with them.
