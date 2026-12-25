@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.27.7
+
+- **Fix: detail views are no longer cut off on tablets and phones (`preview.css`):** Below 1180 px width, for example on an iPad with the Home Assistant sidebar open, every detail view of the New View (shadow map, prices, storage, schedule, money, hub) ended after a few lines. They now show their full content.
+- **Fix: controls stay inside their cards on phones (`app.css`):** The grid operator selection for § 14a and the presence switches were cut off on the right.
+
 ## 0.27.6
 
 - **Second price source (`smard.go`):** When Energy-Charts is down, Kilowert now loads the same DE-LU prices directly from SMARD (Bundesnetzagentur). This covers the current prices, the 7-day forecast and the yearly prices of the roof calculator. Energy-Charts has been unavailable since 24 December 2026.
