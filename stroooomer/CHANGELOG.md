@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.8
+
+- **Your location stays home until you decide (`location.js`, `ha_location.go`):** Kilowert now asks once whether it may use the location from Home Assistant. You can share it rounded to about 2 km with Open-Meteo and Bright Sky (PV forecast, weather warnings), also exactly with the geodata service of North Rhine-Westphalia (aerial image, shadow map), or not at all. Change it any time under "Tarif & Akku". If Kilowert already used your location before this update, everything keeps working until you answer.
+- **No assumed roof (`modules.go`, `pv_shading.js`):** New households no longer see an east/west roof with 38 degrees and advice based on it. Roof planes appear once you enter them, they are measured, or Kilowert has learned them from your yield. Homes without a solar system get a short note instead.
+- **Roof form:** Entries are no longer lost when the page refreshes itself.
+- **Prices:** Today's prices stay available when the new week is not published yet at SMARD, and SMARD also steps in when Energy-Charts has no price for the current quarter hour.
+
 ## 0.27.7
 
 - **Fix: detail views are no longer cut off on tablets and phones (`preview.css`):** Below 1180 px width, for example on an iPad with the Home Assistant sidebar open, every detail view of the New View (shadow map, prices, storage, schedule, money, hub) ended after a few lines. They now show their full content.
