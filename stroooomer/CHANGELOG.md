@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.10
+
+- **New tab "Solar" (`solar.js`, `ha_pv_history.go`):** One chart that compares the solar forecast with reality: the yield per day for the last 30 days and the next 6 days. Choose a day to see its hours. The forecast for past days is recalculated from the weather forecasts of that time, without the measurements of those days. It needs the rounded location, see "Tarif & Akku".
+
 ## 0.27.9
 
 - **See and choose your sensors (`sensors.js`, `ha_sensors.go`):** "Tarif & Akku" now shows which Home Assistant sensor Kilowert uses for solar power, grid, house, battery power and battery charge, with its current value. "Überschreiben" lets you pick another one, for grid and battery also with the opposite sign. "Automatisch" goes back to the automatic choice.
