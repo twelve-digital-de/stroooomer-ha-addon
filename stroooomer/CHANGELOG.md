@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.9
+
+- **See and choose your sensors (`sensors.js`, `ha_sensors.go`):** "Tarif & Akku" now shows which Home Assistant sensor Kilowert uses for solar power, grid, house, battery power and battery charge, with its current value. "Überschreiben" lets you pick another one, for grid and battery also with the opposite sign. "Automatisch" goes back to the automatic choice.
+- **Zendure SolarFlow batteries are recognised (`ha_cockpit.go`):** Kilowert now finds the charge level and the power of Zendure batteries. Zendure counts discharging as positive, Kilowert turns that around, so charging and discharging are no longer mixed up.
+- **SMA inverters:** The inverter's "Grid Power" is its own output and is no longer shown as the power from the grid. A sensor named "Netto Netzbezug" is used for the grid instead.
+- **Homes with several solar systems:** A sensor named "PV Gesamt" now counts as the total solar power and is preferred over a single inverter. A sensor named "Hausverbrauch" is used for the house when there is no better one.
+
 ## 0.27.8
 
 - **Your location stays home until you decide (`location.js`, `ha_location.go`):** Kilowert now asks once whether it may use the location from Home Assistant. You can share it rounded to about 2 km with Open-Meteo and Bright Sky (PV forecast, weather warnings), also exactly with the geodata service of North Rhine-Westphalia (aerial image, shadow map), or not at all. Change it any time under "Tarif & Akku". If Kilowert already used your location before this update, everything keeps working until you answer.
