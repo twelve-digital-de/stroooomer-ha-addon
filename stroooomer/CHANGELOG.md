@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.27.11
+
+- **Fixed electricity price (`ha_fixed_tariff.go`):** Under "Tarif & Akku" you can now choose between a dynamic tariff and a fixed price and enter what you pay per kWh including tax. Costs, savings, the charging plan, the heat balance and the comparison with gas then use your price.
+- **Heat pump with a fixed price (`ha_release_plan.go`):** The heat pump runs when most of your own solar power is left over. Without a solar system or with a price limit it follows the exchange prices as before. After a change between the two kinds of tariff the new running times start the next day.
+- **Battery with a fixed price:** Kilowert no longer plans to charge the battery from the grid, except when you start a boost.
+- **Balance with a fixed price:** It shows what you really paid and what the same consumption would have cost with a dynamic tariff.
+- **Sensors stay the same:** `sensor.stroooomer_boersenpreis` is still the exchange price. With a dynamic tariff the running times do not change.
+- **Forms (`cockpit.js`, `bilanz.js`):** Unsaved entries under "Tarif & Akku" and § 14a are no longer overwritten when the page refreshes itself.
+
 ## 0.27.10
 
 - **New tab "Solar" (`solar.js`, `ha_pv_history.go`):** One chart that compares the solar forecast with reality: the yield per day for the last 30 days and the next 6 days. Choose a day to see its hours. The forecast for past days is recalculated from the weather forecasts of that time, without the measurements of those days. It needs the rounded location, see "Tarif & Akku".
