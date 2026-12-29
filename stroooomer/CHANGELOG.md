@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.27.13
+
+- **Your own house in the overview (`ha_house.go`, `house.js`):** Instead of the sample house, Kilowert can now show yours. Choose "Dein Haus statt Musterhaus" on the picture or under "Tarif & Akku". Our server builds a 3D model from public geodata, your browser draws it, and the picture stays in your Home Assistant. Only available for homes in Germany.
+- **Your location:** Kilowert asks for this separately. Only when you click "Standort senden und Haus bauen", the location goes to our server once, rounded to about 1 m. The model is deleted after 7 days, the downloaded geodata after 14 days.
+- **Casa:** If the Casa add-on on the same Home Assistant offers a picture of your home, Kilowert uses it by itself. A picture you uploaded always comes first.
+- **Energy points:** Solar, house, battery and grid now sit where they belong on your house.
+
 ## 0.27.12
 
 - **Thermostat rules with a time (`rules.go`):** "Um 22:00 Uhr das Thermostat Bad auf 18 Grad stellen" now becomes a rule for 18 °C at 22:00. Before, Kilowert took the hour as the temperature when the sentence had no comma. "18 °C" and "um 22 Uhr" are understood as well. Please check existing thermostat rules that you created from such a sentence. All other sentences are read as before.
