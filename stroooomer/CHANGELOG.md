@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.12
+
+- **Thermostat rules with a time (`rules.go`):** "Um 22:00 Uhr das Thermostat Bad auf 18 Grad stellen" now becomes a rule for 18 °C at 22:00. Before, Kilowert took the hour as the temperature when the sentence had no comma. "18 °C" and "um 22 Uhr" are understood as well. Please check existing thermostat rules that you created from such a sentence. All other sentences are read as before.
+
 ## 0.27.11
 
 - **Fixed electricity price (`ha_fixed_tariff.go`):** Under "Tarif & Akku" you can now choose between a dynamic tariff and a fixed price and enter what you pay per kWh including tax. Costs, savings, the charging plan, the heat balance and the comparison with gas then use your price.
